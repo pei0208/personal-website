@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Pei Chen's Personal Website - Notes on AI tools, automation workflows, and low-token strategies for non-technical creators.">
+    <title>Pei Chen | Arts × AI Tools × Automation Notes</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta property="og:title" content="Pei Chen | AI Tools & Automation Journey">
+    <meta property="og:description" content="Exploring the intersection of linguistics, knowledge management, and AI automation.">
+    <meta property="og:type" content="website">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@700;800&display=swap" rel="stylesheet">
+    
+    <!-- Main Style -->
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">PEI.HUB</div>
+        <div class="nav-links">
+            <a href="#featured">Featured</a>
+            <a href="#skills">Focus Area</a>
+            <a href="#">About</a>
+            <a href="../index.html" class="btn-secondary" style="padding: 8px 20px; margin-left: 2rem;">ZH</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <h1>AI Automation Notes for<br>Non-Technical Creators</h1>
+        <p>
+            Pei Chen's cross-disciplinary journey: leveraging linguistics, structured knowledge, and low-token workflows to bridge the gap between "trial and error" and "automation."
+        </p>
+        <div class="hero-btns">
+            <a href="#featured" class="btn-primary">Latest Notes</a>
+            <a href="#skills" class="btn-secondary">Core Concepts</a>
+        </div>
+        
+        <div class="hero-image-container">
+            <img src="../assets/hero.png" alt="AI Automation Conceptual Hero Image">
+        </div>
+    </header>
+
+    <!-- Skills Tree / Tags -->
+    <section id="skills" style="background: var(--bg-alt);">
+        <div class="section-title">
+            <h2>Core Exploration Areas</h2>
+            <p>A playground where logic meets technology</p>
+        </div>
+        <div class="tag-container">
+            <span class="tag">#AIInPractice</span>
+            <span class="tag">#LowTokenWorkflow</span>
+            <span class="tag">#LinguisticLogic</span>
+            <span class="tag">#Obsidian</span>
+            <span class="tag">#Claude</span>
+            <span class="tag">#n8nAutomation</span>
+            <span class="tag">#JSLearning</span>
+            <span class="tag">#SelfTaught</span>
+        </div>
+    </section>
+
+    <!-- Featured Section -->
+    <main id="featured" class="grid-section">
+        <section>
+            <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3rem; max-width: 1200px; margin-left: auto; margin-right: auto;">
+                <h2 style="font-size: 2.5rem;">Featured Notes</h2>
+                <a href="#" style="color: var(--primary); font-weight: 700; border-bottom: 2px solid var(--primary);">View All →</a>
+            </div>
+
+            <div class="grid">
+                <!-- Note Card 1 -->
+                <article class="glass-card">
+                    <div class="card-category">Automation Workflow</div>
+                    <h3 class="card-title">Building AI_HUB: Avoiding Folder Chaos</h3>
+                    <p class="card-text">How to manage AI project contexts and plans through structured directory systems as tools multiply.</p>
+                    <div class="card-footer">
+                        <span>#Workflow</span>
+                        <span>#PeiVault</span>
+                    </div>
+                </article>
+
+                <!-- Note Card 2 -->
+                <article class="glass-card">
+                    <div class="card-category">Lessons Learned</div>
+                    <h3 class="card-title">Challenges in Shared Data: Obsidian, Claude, Antigravity</h3>
+                    <p class="card-text">Documenting ID conflicts and synchronization solutions to maintain data consistency across tools.</p>
+                    <div class="card-footer">
+                        <span>#Pitfalls</span>
+                        <span>#Antigravity</span>
+                    </div>
+                </article>
+
+                <!-- Note Card 3 -->
+                <article class="glass-card">
+                    <div class="card-category">Core Concepts</div>
+                    <h3 class="card-title">Why I Prioritize "Low-Token Consumption" Strategies</h3>
+                    <p class="card-text">Beyond functionality, optimizing costs elegantly is an art form in the era of automation.</p>
+                    <div class="card-footer">
+                        <span>#TokenSaving</span>
+                        <span>#Efficiency</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">PEI.HUB</div>
+        <p class="copyright">© 2026 Pei Chen. Built with ❤️ and AI.</p>
+        <div class="footer-links">
+            <a href="https://github.com/pei0208">GitHub</a>
+            <a href="#">LinkedIn</a>
+            <a href="#">Privacy Policy</a>
+        </div>
+    </footer>
+
+    <!-- Simple Scroll Animation Script -->
+    <script>
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'all 0.6s ease-out';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>

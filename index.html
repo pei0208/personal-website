@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Pei Chen 的個人網站 - 記錄文科生如何運用 AI 工具、建立自動化工作流與低 Token 消耗策略的實戰筆記。">
+    <title>Pei Chen | 文科生 × AI工具 × 自動化實戰筆記</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta property="og:title" content="Pei Chen | AI工具與自動化實戰筆記">
+    <meta property="og:description" content="記錄從「踩坑」到「自動化」的跨界探索歷程。">
+    <meta property="og:type" content="website">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@700;800&display=swap" rel="stylesheet">
+    
+    <!-- Main Style -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">PEI.HUB</div>
+        <div class="nav-links">
+            <a href="#featured">精選筆記</a>
+            <a href="#skills">核心領域</a>
+            <a href="#">關於我</a>
+            <a href="en/index.html" class="btn-secondary" style="padding: 8px 20px; margin-left: 2rem;">EN</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <h1>給非工程背景者的<br>AI 工具實戰筆記</h1>
+        <p>
+            Pei Chen 的跨界探索：用語言邏輯、知識整理與低 Token 工作流，記錄我如何與 AI 一起從「踩坑」到「自動化」。
+        </p>
+        <div class="hero-btns">
+            <a href="#featured" class="btn-primary">閱讀最新筆記</a>
+            <a href="#skills" class="btn-secondary">了解核心觀念</a>
+        </div>
+        
+        <div class="hero-image-container">
+            <img src="assets/hero.png" alt="AI Automation Conceptual Hero Image">
+        </div>
+    </header>
+
+    <!-- Skills Tree / Tags -->
+    <section id="skills" style="background: var(--bg-alt);">
+        <div class="section-title">
+            <h2>核心探索領域</h2>
+            <p>融合文科邏輯與 AI 技術的實驗場</p>
+        </div>
+        <div class="tag-container">
+            <span class="tag">#AI工具實戰</span>
+            <span class="tag">#低Token工作流</span>
+            <span class="tag">#語言邏輯</span>
+            <span class="tag">#Obsidian</span>
+            <span class="tag">#Claude</span>
+            <span class="tag">#n8n自動化</span>
+            <span class="tag">#JavaScript學習</span>
+            <span class="tag">#跨界自學</span>
+        </div>
+    </section>
+
+    <!-- Featured Section -->
+    <main id="featured" class="grid-section">
+        <section>
+            <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3rem; max-width: 1200px; margin-left: auto; margin-right: auto;">
+                <h2 style="font-size: 2.5rem;">精選筆記</h2>
+                <a href="#" style="color: var(--primary); font-weight: 700; border-bottom: 2px solid var(--primary);">查看全部 →</a>
+            </div>
+
+            <div class="grid">
+                <!-- Note Card 1 -->
+                <article class="glass-card">
+                    <div class="card-category">自動化工作流</div>
+                    <h3 class="card-title">我如何建立 AI_HUB：避免 AI 工具資料夾混亂</h3>
+                    <p class="card-text">當工具越來越多，如何透過資料夾結構管理我的 AI 專案計畫與脈絡？</p>
+                    <div class="card-footer">
+                        <span>#Workflow</span>
+                        <span>#PeiVault</span>
+                    </div>
+                </article>
+
+                <!-- Note Card 2 -->
+                <article class="glass-card">
+                    <div class="card-category">踩坑紀錄</div>
+                    <h3 class="card-title">Obsidian、Claude、Antigravity 共用資料時的挑戰</h3>
+                    <p class="card-text">記錄在同步檔案時遇到的 ID 衝突與解決方案，以及如何保持資料一致性。</p>
+                    <div class="card-footer">
+                        <span>#Pitfalls</span>
+                        <span>#Antigravity</span>
+                    </div>
+                </article>
+
+                <!-- Note Card 3 -->
+                <article class="glass-card">
+                    <div class="card-category">核心觀念</div>
+                    <h3 class="card-title">為什麼我開始重視「低 Token 消耗策略」？</h3>
+                    <p class="card-text">在自動化的路上，除了追求功能，如何優雅地節省成本也是一種藝術。</p>
+                    <div class="card-footer">
+                        <span>#TokenSaving</span>
+                        <span>#Efficiency</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">PEI.HUB</div>
+        <p class="copyright">© 2026 Pei Chen. Built with ❤️ and AI.</p>
+        <div class="footer-links">
+            <a href="https://github.com/pei0208">GitHub</a>
+            <a href="#">LinkedIn</a>
+            <a href="#">Privacy Policy</a>
+        </div>
+    </footer>
+
+    <!-- Simple Scroll Animation Script -->
+    <script>
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'all 0.6s ease-out';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
