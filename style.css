@@ -354,3 +354,87 @@ footer {
         font-size: 3rem;
     }
 }
+
+/* Article Specific Styles */
+.article-content {
+    max-width: 800px;
+    margin: 8rem auto 4rem;
+    padding: 0 5%;
+    animation: fadeInUp 0.8s ease-out;
+}
+.article-content h1 { font-size: clamp(2rem, 5vw, 3.5rem); margin-bottom: 1.5rem; background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.article-content h2 { font-size: 1.8rem; margin: 3rem 0 1rem; color: var(--text-main); border-left: 4px solid var(--primary); padding-left: 1rem; }
+.article-content p { font-size: 1.15rem; margin-bottom: 1.5rem; color: var(--text-main); line-height: 1.8; }
+.article-content ul, .article-content ol { font-size: 1.15rem; margin-bottom: 1.5rem; color: var(--text-main); line-height: 1.8; padding-left: 1.5rem; }
+.article-content li { margin-bottom: 0.5rem; }
+.article-content blockquote {
+    background: var(--bg-alt);
+    border-left: 4px solid var(--primary);
+    padding: 2rem;
+    margin: 2.5rem 0;
+    font-style: italic;
+    color: var(--text-muted);
+    border-radius: 0 16px 16px 0;
+}
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    margin-bottom: 2rem;
+    color: var(--primary);
+    font-weight: 700;
+    gap: 8px;
+    transition: transform 0.3s ease;
+}
+.back-link:hover {
+    transform: translateX(-5px);
+}
+.prompt-box {
+    background: var(--bg-alt);
+    padding: 2rem;
+    border-radius: 16px;
+    font-family: var(--font-body);
+    margin: 2rem 0;
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-md);
+    position: relative;
+    overflow: hidden;
+}
+.prompt-box::before {
+    content: "PROMPT";
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: var(--primary);
+    color: white;
+    font-size: 0.7rem;
+    padding: 4px 12px;
+    font-weight: 800;
+    border-radius: 0 0 0 12px;
+}
+.folder-box {
+    background: var(--bg-alt);
+    padding: 2rem;
+    border-radius: 16px;
+    font-family: monospace;
+    font-size: 1rem;
+    margin: 2rem 0;
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-md);
+    position: relative;
+    overflow: hidden;
+    line-height: 1.9;
+    color: var(--text-main);
+}
+.folder-box::before {
+    content: "資料夾結構";
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: var(--accent);
+    color: white;
+    font-size: 0.7rem;
+    padding: 4px 12px;
+    font-weight: 800;
+    border-radius: 0 0 0 12px;
+    font-family: var(--font-body);
+}
