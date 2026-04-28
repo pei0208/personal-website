@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="記錄文科生在 AI 自動化過程中的 Token 經濟學與算力分級策略。">
+    <title>文科生的 AI 踩坑：Token 經濟與算力分級 | PEI.HUB</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        .article-content {
+            max-width: 800px;
+            margin: 8rem auto 4rem; /* Adjusted for sticky nav */
+            padding: 0 5%;
+            animation: fadeInUp 0.8s ease-out;
+        }
+        .article-content h1 { font-size: clamp(2rem, 5vw, 3.5rem); margin-bottom: 1.5rem; background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .article-content h2 { font-size: 1.8rem; margin: 3rem 0 1rem; color: var(--text-main); border-left: 4px solid var(--primary); padding-left: 1rem; }
+        .article-content p { font-size: 1.15rem; margin-bottom: 1.5rem; color: var(--text-main); line-height: 1.8; }
+        .article-content blockquote {
+            background: var(--bg-alt);
+            border-left: 4px solid var(--primary);
+            padding: 2rem;
+            margin: 2.5rem 0;
+            font-style: italic;
+            color: var(--text-muted);
+            border-radius: 0 16px 16px 0;
+        }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            margin-bottom: 2rem;
+            color: var(--primary);
+            font-weight: 700;
+            gap: 8px;
+            transition: transform 0.3s ease;
+        }
+        .back-link:hover {
+            transform: translateX(-5px);
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo"><a href="../index.html" style="text-decoration: none; color: inherit;">PEI.HUB</a></div>
+        <div class="nav-links">
+            <a href="../index.html#featured">精選筆記</a>
+            <a href="../index.html#lab">數位實驗室</a>
+            <a href="../index.html">關於我</a>
+        </div>
+    </nav>
+
+    <article class="article-content">
+        <a href="../index.html" class="back-link">← 返回首頁</a>
+        
+        <div class="card-category">核心觀念 / Token 經濟</div>
+        <h1>文科生的 AI 踩坑：Token 經濟與算力分級</h1>
+        
+        <p>在 AI 時代，<strong>算力就是金錢</strong>。身為文科生，我們不需要懂複雜的演算法，但必須懂得「預算管理」。這是我在自動化過程中最深刻的體悟。</p>
+
+        <blockquote>
+            「自動化的目標是省力，而不是燒錢。」
+        </blockquote>
+
+        <h2>1. 為什麼不能只用最強的模型？</h2>
+        <p>很多人會習慣一直用 Claude 3.5 Sonnet 或 GPT-4o。這就像是用賓利來載垃圾去垃圾場——雖然跑很快，但成本極高。對於那些只需要格式轉換或簡單過濾的任務，使用最強模型是一種浪費。</p>
+
+        <h2>2. 我的「算力分級」策略</h2>
+        <p>為了兼顧效率與成本，我將任務分為三個等級：</p>
+        <ul>
+            <li><strong>本地腳本 (0 Token)</strong>：處理大量檔案掃描、YAML 格式修正、檔案重新命名。這些是邏輯固定、不需思考的「體力活」。</li>
+            <li><strong>G3 Flash / Claude Haiku (低成本)</strong>：處理初步分類、摘要、提取標籤。這些是需要一點判斷，但不需要深厚理解的「初階行政」。</li>
+            <li><strong>Claude Sonnet (高價值)</strong>：處理觀念萃取、架構重構、SEO 風格定調。這是「核心決策」。</li>
+        </ul>
+
+        <h2>3. 踩坑心得</h2>
+        <p>如果不分級，你的 API 帳單會讓你很快放棄自動化。在建立 AI_HUB 的過程中，我學會了先用本地 JS 腳本處理掉 80% 的雜事，剩下的 20% 才交給 AI 處理，這才是永續的自動化工作流。</p>
+    </article>
+
+    <!-- Footer -->
+    <footer>
+        <p class="copyright" style="font-size: 1.1rem; margin-bottom: 1rem;">這裡是和 AI 一起玩出來的成果。希望自動化能幫我們省下時間，去好好做決定、陪親友、曬太陽 ☀️ ✨</p>
+        <p class="copyright">© 2026 Pei Chen. Built with ❤️ and AI.</p>
+        
+        <!-- GDPR / Privacy Policy Summary -->
+        <div style="max-width: 600px; margin: 2rem auto; font-size: 0.85rem; color: var(--text-muted); text-align: left; padding: 1.5rem; background: rgba(0,0,0,0.03); border-radius: 8px;">
+            <h4 style="margin-bottom: 0.5rem; color: var(--text-main);">隱私權政策 (GDPR)</h4>
+            <p>本網站為個人學習紀錄空間。我們承諾：
+                1. 不主動收集您的個人識別資料。
+                2. 若未來使用 Google Analytics 等分析工具，僅用於了解瀏覽趨勢。
+                3. 您隨時可以透過瀏覽器設定管理 Cookie。
+                4. 所有技術文章與腳本僅供學術與技術交流參考。
+            </p>
+        </div>
+
+        <div class="footer-links">
+            <a href="https://github.com/pei0208">GitHub</a>
+            <a href="javascript:void(0)" onclick="alert('本站不收集您的敏感資料。所有 Cookie 僅用於系統功能。')">Privacy Policy</a>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="文科生使用 AI 自動化時最重要的防呆觀念：冪等性 (Idempotency)。確保你的腳本執行 100 次也一樣安全。">
+    <title>文科生必學的防呆咒語：冪等性 (Idempotency) | PEI.HUB</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        .article-content {
+            max-width: 800px;
+            margin: 8rem auto 4rem;
+            padding: 0 5%;
+            animation: fadeInUp 0.8s ease-out;
+        }
+        .article-content h1 { font-size: clamp(2rem, 5vw, 3.5rem); margin-bottom: 1.5rem; background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .article-content h2 { font-size: 1.8rem; margin: 3rem 0 1rem; color: var(--text-main); border-left: 4px solid var(--primary); padding-left: 1rem; }
+        .article-content p { font-size: 1.15rem; margin-bottom: 1.5rem; color: var(--text-main); line-height: 1.8; }
+        .article-content blockquote {
+            background: var(--bg-alt);
+            border-left: 4px solid var(--primary);
+            padding: 2rem;
+            margin: 2.5rem 0;
+            font-style: italic;
+            color: var(--text-muted);
+            border-radius: 0 16px 16px 0;
+        }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            margin-bottom: 2rem;
+            color: var(--primary);
+            font-weight: 700;
+            gap: 8px;
+            transition: transform 0.3s ease;
+        }
+        .back-link:hover {
+            transform: translateX(-5px);
+        }
+        .prompt-box {
+            background: var(--bg-alt);
+            padding: 2rem;
+            border-radius: 16px;
+            font-family: var(--font-body);
+            margin: 2rem 0;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow-md);
+            position: relative;
+            overflow: hidden;
+        }
+        .prompt-box::before {
+            content: "PROMPT";
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: var(--primary);
+            color: white;
+            font-size: 0.7rem;
+            padding: 4px 12px;
+            font-weight: 800;
+            border-radius: 0 0 0 12px;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo"><a href="../index.html" style="text-decoration: none; color: inherit;">PEI.HUB</a></div>
+        <div class="nav-links">
+            <a href="../index.html#featured">精選筆記</a>
+            <a href="../index.html#lab">數位實驗室</a>
+            <a href="../index.html">關於我</a>
+        </div>
+    </nav>
+
+    <article class="article-content">
+        <a href="../index.html" class="back-link">← 返回首頁</a>
+        
+        <div class="card-category">踩坑紀錄 / AI 思維</div>
+        <h1>文科生必學的防呆咒語：冪等性 (Idempotency)</h1>
+        
+        <p>在使用 AI 寫程式幫你做事時，最危險的不是寫錯，而是「重複執行導致災難」。學會要求 AI 寫出具備「冪等性」的腳本，是你省下 Token 並保護硬碟資料的最高指導原則。</p>
+
+        <blockquote>
+            「同一個操作，執行 1 次跟執行 100 次，產生的結果必須一模一樣。」
+        </blockquote>
+
+        <h2>什麼是冪等性？</h2>
+        <p>這是一個聽起來很工程的詞，但概念很生活化：</p>
+        <ul>
+            <li><strong>冪等（安全）</strong>：電梯的 5 樓按鈕。按 1 次去 5 樓，按 100 次還是去 5 樓。</li>
+            <li><strong>非冪等（危險）</strong>：提款機的「領 1000 元」。按 1 次領 1000，按 100 次你的戶頭就破產了。</li>
+        </ul>
+
+        <h2>踩坑經驗：被 AI 的「直球對決」害慘</h2>
+        <p>當文科生請 AI 寫一段「把這些檔案上傳到雲端」的程式時，AI 為了省事，通常會寫出「叫我傳我就傳」的直球程式碼。如果因為網路不穩，你多按了兩次執行，雲端上就會出現三份一模一樣的重複檔案。找不出程式錯在哪裡，只覺得 AI 很笨。</p>
+
+        <h2>解法：在 Prompt 裡加入防呆咒語</h2>
+        <p>你不需要學會怎麼寫 JavaScript，你只需要在使喚 AI 寫程式時，加上這段要求：</p>
+        
+        <div class="prompt-box">
+            「請務必考量 **冪等性（Idempotency）**。在執行任何上傳、修改前，先檢查目標狀態（如檔案是否已存在），如果存在就跳過，絕對不要重複建立。」
+        </div>
+
+        <p>只要加上這段話，AI 就會自動幫你寫出包含檢查機制的安全程式。不管你重複跑幾次，資料永遠乾乾淨淨！這就是文科生與 AI 協作的高級防呆術。</p>
+    </article>
+
+    <!-- Footer -->
+    <footer>
+        <p class="copyright" style="font-size: 1.1rem; margin-bottom: 1rem;">這裡是和 AI 一起玩出來的成果。希望自動化能幫我們省下時間，去好好做決定、陪親友、曬太陽 ☀️ ✨</p>
+        <p class="copyright">© 2026 Pei Chen. Built with ❤️ and AI.</p>
+        
+        <!-- GDPR / Privacy Policy Summary -->
+        <div style="max-width: 600px; margin: 2rem auto; font-size: 0.85rem; color: var(--text-muted); text-align: left; padding: 1.5rem; background: rgba(0,0,0,0.03); border-radius: 8px;">
+            <h4 style="margin-bottom: 0.5rem; color: var(--text-main);">隱私權政策 (GDPR)</h4>
+            <p>本網站為個人學習紀錄空間。我們承諾：
+                1. 不主動收集您的個人識別資料。
+                2. 若未來使用 Google Analytics 等分析工具，僅用於了解瀏覽趨勢。
+                3. 您隨時可以透過瀏覽器設定管理 Cookie。
+                4. 所有技術文章與腳本僅供學術與技術交流參考。
+            </p>
+        </div>
+
+        <div class="footer-links">
+            <a href="https://github.com/pei0208">GitHub</a>
+            <a href="javascript:void(0)" onclick="alert('本站不收集您的敏感資料。所有 Cookie 僅用於系統功能。')">Privacy Policy</a>
+        </div>
+    </footer>
+
+</body>
+</html>

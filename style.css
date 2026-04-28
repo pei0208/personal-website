@@ -108,10 +108,27 @@ nav {
 /* Hero Section */
 .hero {
     position: relative;
-    padding: 8rem 5% 6rem;
+    padding: 10rem 5% 8rem; /* 增加間距以補償移除圖片後的空白 */
     text-align: center;
     max-width: 1000px;
     margin: 0 auto;
+}
+
+.tool-card {
+    border-left: 4px solid var(--primary); /* 工具感標示 */
+}
+
+.view-source {
+    font-size: 0.85rem;
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.view-source:hover {
+    text-decoration: underline;
+    opacity: 0.8;
 }
 
 .hero h1 {
@@ -227,10 +244,11 @@ section {
     transition: all 0.3s ease;
 }
 
-.tag:hover {
+.tag:hover, .tag.active {
     background: var(--primary);
     color: white;
     transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
 }
 
 /* Cards */

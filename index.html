@@ -23,12 +23,11 @@
 
     <!-- Navigation -->
     <nav>
-        <div class="logo">PEI.HUB</div>
+        <div class="logo"><a href="index.html" style="text-decoration: none; color: inherit;">PEI.HUB</a></div>
         <div class="nav-links">
             <a href="#featured">精選筆記</a>
-            <a href="#skills">核心領域</a>
+            <a href="#lab">數位實驗室</a>
             <a href="#">關於我</a>
-            <a href="en/index.html" class="btn-secondary" style="padding: 8px 20px; margin-left: 2rem;">EN</a>
         </div>
     </nav>
 
@@ -40,29 +39,80 @@
         </p>
         <div class="hero-btns">
             <a href="#featured" class="btn-primary">閱讀最新筆記</a>
-            <a href="#skills" class="btn-secondary">了解核心觀念</a>
-        </div>
-        
-        <div class="hero-image-container">
-            <img src="assets/hero.png" alt="AI Automation Conceptual Hero Image">
+            <a href="#lab" class="btn-secondary">進入數位實驗室</a>
         </div>
     </header>
 
-    <!-- Skills Tree / Tags -->
-    <section id="skills" style="background: var(--bg-alt);">
-        <div class="section-title">
-            <h2>核心探索領域</h2>
-            <p>融合文科邏輯與 AI 技術的實驗場</p>
+    <!-- Global Tag Cloud -->
+    <section id="tags" style="padding: 2rem 5% 0; text-align: center;">
+        <div id="filter-status" style="margin-bottom: 1.5rem; font-size: 0.9rem; color: var(--primary); font-weight: 600; opacity: 0; transition: opacity 0.3s ease;">
+            正在顯示標籤：<span id="active-tag-name">#all</span>
         </div>
-        <div class="tag-container">
-            <span class="tag">#AI工具實戰</span>
-            <span class="tag">#低Token工作流</span>
-            <span class="tag">#語言邏輯</span>
-            <span class="tag">#Obsidian</span>
-            <span class="tag">#Claude</span>
-            <span class="tag">#n8n自動化</span>
-            <span class="tag">#JavaScript學習</span>
-            <span class="tag">#跨界自學</span>
+        <div class="tag-cloud" style="max-width: 1000px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;">
+            <span class="tag active" onclick="filterByTag('all', this)">顯示全部</span>
+            <span class="tag" onclick="filterByTag('AI工具實戰', this)">#AI工具實戰</span>
+            <span class="tag" onclick="filterByTag('低Token消耗', this)">#低Token消耗</span>
+            <span class="tag" onclick="filterByTag('工作流', this)">#工作流</span>
+            <span class="tag" onclick="filterByTag('語言邏輯', this)">#語言邏輯</span>
+            <span class="tag" onclick="filterByTag('Obsidian', this)">#Obsidian</span>
+            <span class="tag" onclick="filterByTag('知識管理', this)">#知識管理</span>
+            <span class="tag" onclick="filterByTag('自動化', this)">#自動化</span>
+            <span class="tag" onclick="filterByTag('算力分級', this)">#算力分級</span>
+            <span class="tag" onclick="filterByTag('踩坑紀錄', this)">#踩坑紀錄</span>
+        </div>
+    </section>
+
+    <!-- Digital Lab (Pei's Lab) -->
+    <section id="lab" style="background: var(--bg-alt);">
+        <div class="section-title">
+            <h2>數位實驗室 (Pei's Lab)</h2>
+            <p>與 AI 協作產出的實體工具，讓邏輯自動運轉</p>
+        </div>
+        <div class="grid">
+            <div class="glass-card tool-card" data-tags="工作流,自動化,知識管理,AI工具實戰">
+                <div class="card-category">Manager</div>
+                <h3 class="card-title">vault-manager.js</h3>
+                <p class="card-text">每日自動化管理入口，負責觸發審計與 Gap 分析，確保知識庫始終如一。</p>
+                <div class="card-footer" style="justify-content: space-between;">
+                    <div>
+                        <span class="tag" onclick="filterByTag('工作流')">#工作流</span>
+                    </div>
+                    <a href="https://github.com/pei0208/peivault-tools/blob/main/vault-manager.js" target="_blank" class="view-source">View Source →</a>
+                </div>
+            </div>
+            <div class="glass-card tool-card" data-tags="工作流,自動化,知識管理,AI工具實戰">
+                <div class="card-category">Auditor</div>
+                <h3 class="card-title">audit-vault.js</h3>
+                <p class="card-text">深度掃描 Markdown 檔案，紀錄路徑、ID 與狀態，讓知識流動可被追蹤。</p>
+                <div class="card-footer" style="justify-content: space-between;">
+                    <div>
+                        <span class="tag" onclick="filterByTag('知識管理')">#知識管理</span>
+                    </div>
+                    <a href="https://github.com/pei0208/peivault-tools/blob/main/audit-vault.js" target="_blank" class="view-source">View Source →</a>
+                </div>
+            </div>
+            <div class="glass-card tool-card" data-tags="自動化,維護,AI工具實戰">
+                <div class="card-category">Maintenance</div>
+                <h3 class="card-title">deduplicate-vault.js</h3>
+                <p class="card-text">跨目錄清理重複檔案，自動同步報表，節省空間與減少混亂。</p>
+                <div class="card-footer" style="justify-content: space-between;">
+                    <div>
+                        <span class="tag" onclick="filterByTag('自動化')">#自動化</span>
+                    </div>
+                    <a href="https://github.com/pei0208/peivault-tools/blob/main/deduplicate-vault.js" target="_blank" class="view-source">View Source →</a>
+                </div>
+            </div>
+            <div class="glass-card tool-card" data-tags="工作流,AI技術,AI工具實戰">
+                <div class="card-category">Insight-Extractor</div>
+                <h3 class="card-title">extract-insights.js</h3>
+                <p class="card-text">利用 AI 批量提取 Wiki 精華摘要，為自動化推播與內容再利用做準備。</p>
+                <div class="card-footer" style="justify-content: space-between;">
+                    <div>
+                        <span class="tag" onclick="filterByTag('AI技術')">#AI技術</span>
+                    </div>
+                    <a href="https://github.com/pei0208/peivault-tools/blob/main/extract-insights.js" target="_blank" class="view-source">View Source →</a>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -76,35 +126,35 @@
 
             <div class="grid">
                 <!-- Note Card 1 -->
-                <article class="glass-card">
-                    <div class="card-category">自動化工作流</div>
-                    <h3 class="card-title">我如何建立 AI_HUB：避免 AI 工具資料夾混亂</h3>
-                    <p class="card-text">當工具越來越多，如何透過資料夾結構管理我的 AI 專案計畫與脈絡？</p>
+                <article class="glass-card" data-tags="低Token消耗,算力分級" onclick="location.href='articles/token-economy.html'" style="cursor: pointer;">
+                    <div class="card-category">核心觀念</div>
+                    <h3 class="card-title">為什麼我開始重視「低 Token 消耗策略」？</h3>
+                    <p class="card-text">在自動化的路上，除了追求功能，如何優雅地節省成本也是一種藝術。看我如何進行算力分級。</p>
                     <div class="card-footer">
-                        <span>#Workflow</span>
-                        <span>#PeiVault</span>
+                        <span class="tag" onclick="event.stopPropagation(); filterByTag('低Token消耗')">#低Token消耗</span>
+                        <span class="tag" onclick="event.stopPropagation(); filterByTag('算力分級')">#算力分級</span>
                     </div>
                 </article>
 
                 <!-- Note Card 2 -->
-                <article class="glass-card">
+                <article class="glass-card" data-tags="踩坑紀錄,自動化" onclick="location.href='articles/idempotency.html'" style="cursor: pointer;">
                     <div class="card-category">踩坑紀錄</div>
-                    <h3 class="card-title">Obsidian、Claude、Antigravity 共用資料時的挑戰</h3>
-                    <p class="card-text">記錄在同步檔案時遇到的 ID 衝突與解決方案，以及如何保持資料一致性。</p>
+                    <h3 class="card-title">文科生必學的防呆咒語：冪等性 (Idempotency)</h3>
+                    <p class="card-text">防止腳本重複執行導致的災難。學會這招，讓你的自動化流程執行 100 次也一樣安全。</p>
                     <div class="card-footer">
-                        <span>#Pitfalls</span>
-                        <span>#Antigravity</span>
+                        <span class="tag" onclick="event.stopPropagation(); filterByTag('踩坑紀錄')">#踩坑紀錄</span>
+                        <span class="tag" onclick="event.stopPropagation(); filterByTag('自動化')">#自動化</span>
                     </div>
                 </article>
 
                 <!-- Note Card 3 -->
-                <article class="glass-card">
-                    <div class="card-category">核心觀念</div>
-                    <h3 class="card-title">為什麼我開始重視「低 Token 消耗策略」？</h3>
-                    <p class="card-text">在自動化的路上，除了追求功能，如何優雅地節省成本也是一種藝術。</p>
+                <article class="glass-card" data-tags="工作流,知識管理">
+                    <div class="card-category">自動化工作流</div>
+                    <h3 class="card-title">我如何建立 AI_HUB：避免 AI 工具資料夾混亂</h3>
+                    <p class="card-text">當工具越來越多，如何透過資料夾結構管理我的 AI 專案計畫與脈絡？(內容準備中)</p>
                     <div class="card-footer">
-                        <span>#TokenSaving</span>
-                        <span>#Efficiency</span>
+                        <span class="tag" onclick="filterByTag('工作流')">#工作流</span>
+                        <span class="tag" onclick="filterByTag('知識管理')">#知識管理</span>
                     </div>
                 </article>
             </div>
@@ -113,24 +163,81 @@
 
     <!-- Footer -->
     <footer>
-        <div class="footer-logo">PEI.HUB</div>
+        <p class="copyright" style="font-size: 1.1rem; margin-bottom: 1rem;">這裡是和 AI 一起玩出來的成果。希望自動化能幫我們省下時間，去好好做決定、陪親友、曬太陽 ☀️ ✨</p>
         <p class="copyright">© 2026 Pei Chen. Built with ❤️ and AI.</p>
+        
+        <!-- GDPR / Privacy Policy Summary -->
+        <div style="max-width: 600px; margin: 2rem auto; font-size: 0.85rem; color: var(--text-muted); text-align: left; padding: 1.5rem; background: rgba(0,0,0,0.03); border-radius: 8px;">
+            <h4 style="margin-bottom: 0.5rem; color: var(--text-main);">隱私權政策 (GDPR)</h4>
+            <p>本網站為個人學習紀錄空間。我們承諾：
+                1. 不主動收集您的個人識別資料。
+                2. 若未來使用 Google Analytics 等分析工具，僅用於了解瀏覽趨勢。
+                3. 您隨時可以透過瀏覽器設定管理 Cookie。
+                4. 所有技術文章與腳本僅供學術與技術交流參考。
+            </p>
+        </div>
+
         <div class="footer-links">
             <a href="https://github.com/pei0208">GitHub</a>
-            <a href="#">LinkedIn</a>
-            <a href="#">Privacy Policy</a>
+            <a href="javascript:void(0)" onclick="alert('本站不收集您的敏感資料。所有 Cookie 僅用於系統功能。')">Privacy Policy</a>
         </div>
     </footer>
 
-    <!-- Simple Scroll Animation Script -->
+    <!-- Tag Filtering & Scroll Animation Script -->
     <script>
+        // In-page Tag Filtering Logic
+        function filterByTag(tag, element) {
+            // Update Active Tag UI
+            document.querySelectorAll('.tag').forEach(t => t.classList.remove('active'));
+            if (element) {
+                element.classList.add('active');
+            } else {
+                // Find and activate the tag in the cloud if called from elsewhere
+                const tagsInCloud = document.querySelectorAll('.tag-cloud .tag');
+                tagsInCloud.forEach(t => {
+                    if (t.innerText.includes(tag) || (tag === 'all' && t.innerText === '顯示全部')) {
+                        t.classList.add('active');
+                    }
+                });
+            }
+
+            // Update Filter Status Label
+            const statusLabel = document.getElementById('filter-status');
+            const tagNameSpan = document.getElementById('active-tag-name');
+            if (tag === 'all') {
+                statusLabel.style.opacity = '0';
+            } else {
+                tagNameSpan.innerText = `#${tag}`;
+                statusLabel.style.opacity = '1';
+            }
+
+            // Filter Cards
+            const cards = document.querySelectorAll('.glass-card');
+            cards.forEach(card => {
+                const cardTags = card.getAttribute('data-tags') || '';
+                if (tag === 'all' || cardTags.includes(tag)) {
+                    card.style.display = 'flex';
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, 10);
+                } else {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(20px)';
+                    setTimeout(() => {
+                        card.style.display = 'none';
+                    }, 300);
+                }
+            });
+        }
+
         const observerOptions = {
             threshold: 0.1
         };
 
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
-                if (entry.isIntersecting) {
+                if (entry.isIntersecting && entry.target.style.display !== 'none') {
                     entry.target.style.opacity = '1';
                     entry.target.style.transform = 'translateY(0)';
                 }
@@ -140,7 +247,7 @@
         document.querySelectorAll('.glass-card').forEach(card => {
             card.style.opacity = '0';
             card.style.transform = 'translateY(20px)';
-            card.style.transition = 'all 0.6s ease-out';
+            card.style.transition = 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)';
             observer.observe(card);
         });
     </script>
