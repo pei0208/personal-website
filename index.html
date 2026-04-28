@@ -148,13 +148,13 @@
                 </article>
 
                 <!-- Note Card 3 -->
-                <article class="glass-card" data-tags="工作流,知識管理">
+                <article class="glass-card" data-tags="工作流,知識管理" onclick="location.href='articles/ai-hub.html'" style="cursor: pointer;">
                     <div class="card-category">自動化工作流</div>
                     <h3 class="card-title">我如何建立 AI_HUB：避免 AI 工具資料夾混亂</h3>
-                    <p class="card-text">當工具越來越多，如何透過資料夾結構管理我的 AI 專案計畫與脈絡？(內容準備中)</p>
+                    <p class="card-text">當工具越來越多，如何透過資料夾結構管理我的 AI 專案計畫與脈絡？</p>
                     <div class="card-footer">
-                        <span class="tag" onclick="filterByTag('工作流')">#工作流</span>
-                        <span class="tag" onclick="filterByTag('知識管理')">#知識管理</span>
+                        <span class="tag" onclick="event.stopPropagation(); filterByTag('工作流')">#工作流</span>
+                        <span class="tag" onclick="event.stopPropagation(); filterByTag('知識管理')">#知識管理</span>
                     </div>
                 </article>
             </div>

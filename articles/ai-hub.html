@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="當你同時學 Claude、n8n、Notion、LINE Bot……工具越來越多，資料夾卻越來越亂。文科生的 AI_HUB 建立指南：用一套資料夾系統，讓你的 AI 專案脈絡永遠找得到。">
+    <title>我如何建立 AI_HUB：避免 AI 工具資料夾混亂 | PEI.HUB</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        .article-content {
+            max-width: 800px;
+            margin: 8rem auto 4rem;
+            padding: 0 5%;
+            animation: fadeInUp 0.8s ease-out;
+        }
+        .article-content h1 { font-size: clamp(2rem, 5vw, 3.5rem); margin-bottom: 1.5rem; background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .article-content h2 { font-size: 1.8rem; margin: 3rem 0 1rem; color: var(--text-main); border-left: 4px solid var(--primary); padding-left: 1rem; }
+        .article-content p { font-size: 1.15rem; margin-bottom: 1.5rem; color: var(--text-main); line-height: 1.8; }
+        .article-content ul, .article-content ol { font-size: 1.15rem; margin-bottom: 1.5rem; color: var(--text-main); line-height: 1.8; padding-left: 1.5rem; }
+        .article-content li { margin-bottom: 0.5rem; }
+        .article-content blockquote {
+            background: var(--bg-alt);
+            border-left: 4px solid var(--primary);
+            padding: 2rem;
+            margin: 2.5rem 0;
+            font-style: italic;
+            color: var(--text-muted);
+            border-radius: 0 16px 16px 0;
+        }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            margin-bottom: 2rem;
+            color: var(--primary);
+            font-weight: 700;
+            gap: 8px;
+            transition: transform 0.3s ease;
+        }
+        .back-link:hover {
+            transform: translateX(-5px);
+        }
+        .prompt-box {
+            background: var(--bg-alt);
+            padding: 2rem;
+            border-radius: 16px;
+            font-family: var(--font-body);
+            margin: 2rem 0;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow-md);
+            position: relative;
+            overflow: hidden;
+        }
+        .prompt-box::before {
+            content: "PROMPT";
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: var(--primary);
+            color: white;
+            font-size: 0.7rem;
+            padding: 4px 12px;
+            font-weight: 800;
+            border-radius: 0 0 0 12px;
+        }
+        .folder-box {
+            background: var(--bg-alt);
+            padding: 2rem;
+            border-radius: 16px;
+            font-family: monospace;
+            font-size: 1rem;
+            margin: 2rem 0;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow-md);
+            position: relative;
+            overflow: hidden;
+            line-height: 1.9;
+            color: var(--text-main);
+        }
+        .folder-box::before {
+            content: "資料夾結構";
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: var(--accent);
+            color: white;
+            font-size: 0.7rem;
+            padding: 4px 12px;
+            font-weight: 800;
+            border-radius: 0 0 0 12px;
+            font-family: var(--font-body);
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo"><a href="../index.html" style="text-decoration: none; color: inherit;">PEI.HUB</a></div>
+        <div class="nav-links">
+            <a href="../index.html#featured">精選筆記</a>
+            <a href="../index.html#lab">數位實驗室</a>
+            <a href="../index.html">關於我</a>
+        </div>
+    </nav>
+
+    <article class="article-content">
+        <a href="../index.html" class="back-link">← 返回首頁</a>
+
+        <div class="card-category">自動化工作流 / 知識管理</div>
+        <h1>我如何建立 AI_HUB：避免 AI 工具資料夾混亂</h1>
+
+        <p>學 Claude、n8n、Notion、LINE Bot、Obsidian……每新學一個工具，桌面就多一個資料夾。六個月後，你的電腦長這樣：<code>AI工具(1).md</code>、<code>AI學習筆記_新.md</code>、<code>AI學習筆記_最新.md</code>。找不到自己三個月前做的筆記，每次開新對話都要從頭解釋一遍背景。這不是你不夠努力，是你還沒有一個系統。</p>
+
+        <blockquote>
+            「工具不管理，會反過來管理你的時間。」
+        </blockquote>
+
+        <h2>踩坑經驗：我的桌面是一個數位垃圾堆</h2>
+        <p>我開始認真學 AI 工具的前幾個月，所有東西都扔在桌面的 <code>AI工具與新知/</code> 資料夾裡。裡面有影片逐字稿、Google 搜尋存檔、學習筆記、各種工具的說明……全部平鋪在同一層。想找「上次 Obsidian 排錯的紀錄」，要先搜尋、再猜檔名、再打開三個看起來很像的文件，花十分鐘找到答案，然後下次一樣找不到。</p>
+        <p>更慘的是，每次開新的 AI 對話，要花一大段時間「重新介紹自己」——我在做什麼專案、背景是什麼、上次討論到哪裡。這些情境每次都要重建，Token 燒了，時間也燒了。</p>
+
+        <h2>解法：建立一個 AI_HUB</h2>
+        <p>AI_HUB 的核心概念很簡單：**每一份文件都知道自己屬於哪個流程的哪個階段**。我把整個知識庫命名為 PeiVault，結構分成五個區域：</p>
+
+        <div class="folder-box">
+PeiVault/
+├── 00_INBOX/        ← 剛進來的東西，還沒分類
+├── 20_WIKI/         ← 整理好的知識，長期保存
+│   ├── Claude學習/
+│   ├── AI技術/
+│   ├── 自動化/
+│   ├── 資料架構/
+│   ├── 個人品牌/
+│   └── SEO/
+├── 30_LOG/          ← 對話摘要、執行紀錄、計畫書
+│   └── 對話摘要/
+├── RAW/             ← 原始素材，未加工
+│   ├── 影片逐字稿/
+│   ├── 文章/
+│   └── 其他素材/
+└── scripts/         ← 自動化腳本
+        </div>
+
+        <p>任何新進來的東西，先丟 <code>00_INBOX</code>，定期整理進 <code>20_WIKI</code>。原始資料（逐字稿、搜尋存檔）放 <code>RAW</code>，永遠不刪，但也不讓它干擾主要知識區。每次 AI 對話的重要決定，都記錄進 <code>30_LOG</code>。</p>
+
+        <h2>命名規則才是真正的靈魂</h2>
+        <p>資料夾結構只解決了「放在哪裡」，命名規則才解決「這是什麼」。我給所有文件定義了固定前綴，一眼就知道要拿來幹嘛：</p>
+
+        <ul>
+            <li><strong>CLAUDE_</strong>：給 AI 看的指令檔，例如 <code>CLAUDE_SEO規則.md</code>、<code>CLAUDE_資料架構藍圖.md</code>。這些是對話的「說明書」，每次開新對話都可以直接丟進去。</li>
+            <li><strong>新對話啟動包_</strong>：特定任務的背景包，例如 <code>新對話啟動包_LINE自動化.md</code>。要處理某個專案時，把這份文件丟給 AI，它立刻知道你在做什麼。</li>
+            <li><strong>Source_</strong>：來源參考文件，例如 <code>Source_GitHub爆紅_agency-agents.md</code>。</li>
+            <li><strong>walkthrough_</strong>：執行完成後的紀錄，例如 <code>walkthrough_全域架構升級與觀念萃取完成.md</code>。</li>
+            <li><strong>implementation_plan-</strong>：尚未執行的計畫書，例如 <code>implementation_plan-外部資料夾同步與自動分類.md</code>。</li>
+        </ul>
+
+        <h2>讓 AI 幫你維護這個系統</h2>
+        <p>建好系統之後，最大的升級是：**讓 AI 幫你更新筆記，不是你自己手動整理**。每次對話結束時，我會請 AI 把這次學到的東西寫進對應的 <code>CLAUDE_</code> 檔案。AI 就變成你的知識庫管理員，你負責提問和決策，它負責記錄和整理。</p>
+
+        <div class="prompt-box">
+            「這次對話結束前，請把我們討論到的重要結論、決策和操作方法，更新進對應的 <strong>CLAUDE_XXX.md</strong> 知識庫檔案。如果內容是新的類別，幫我建立一個新的 CLAUDE_ 檔案。」
+        </div>
+
+        <p>這樣做三個月後，你的 WIKI 資料夾會變成一個真正的「個人知識庫」：不是你整理出來的，是你和 AI 一起累積出來的。下次開新對話，直接丟進去，AI 立刻進入狀況，不用再從頭介紹自己。</p>
+
+        <p>資料夾不是整理的終點，是自動化的起點。</p>
+    </article>
+
+    <!-- Footer -->
+    <footer>
+        <p class="copyright" style="font-size: 1.1rem; margin-bottom: 1rem;">這裡是和 AI 一起玩出來的成果。希望自動化能幫我們省下時間，去好好做決定、陪親友、曬太陽 ☀️ ✨</p>
+        <p class="copyright">© 2026 Pei Chen. Built with ❤️ and AI.</p>
+
+        <!-- GDPR / Privacy Policy Summary -->
+        <div style="max-width: 600px; margin: 2rem auto; font-size: 0.85rem; color: var(--text-muted); text-align: left; padding: 1.5rem; background: rgba(0,0,0,0.03); border-radius: 8px;">
+            <h4 style="margin-bottom: 0.5rem; color: var(--text-main);">隱私權政策 (GDPR)</h4>
+            <p>本網站為個人學習紀錄空間。我們承諾：
+                1. 不主動收集您的個人識別資料。
+                2. 若未來使用 Google Analytics 等分析工具，僅用於了解瀏覽趨勢。
+                3. 您隨時可以透過瀏覽器設定管理 Cookie。
+                4. 所有技術文章與腳本僅供學術與技術交流參考。
+            </p>
+        </div>
+
+        <div class="footer-links">
+            <a href="https://github.com/pei0208">GitHub</a>
+            <a href="javascript:void(0)" onclick="alert('本站不收集您的敏感資料。所有 Cookie 僅用於系統功能。')">Privacy Policy</a>
+        </div>
+    </footer>
+
+</body>
+</html>
+<!-- v1.0 | TST 2026-04-28 -->
