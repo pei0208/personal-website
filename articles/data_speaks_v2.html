@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="自動化最難證明的不是「它在跑」，而是「它跑對了」。文科生如何透過每日自動產出的 CSV 報表，用真實數據監控上百個 AI 工具檔案，把感覺變成數字。">
+    <title>數據會說話：用 CSV 報表證明你的自動化真的在運作 | PEI.HUB</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        .article-content {
+            max-width: 800px;
+            margin: 8rem auto 4rem;
+            padding: 0 5%;
+            animation: fadeInUp 0.8s ease-out;
+        }
+        .article-content h1 { font-size: clamp(2rem, 5vw, 3.5rem); margin-bottom: 1.5rem; background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .article-content h2 { font-size: 1.8rem; margin: 3rem 0 1rem; color: var(--text-main); border-left: 4px solid var(--primary); padding-left: 1rem; }
+        .article-content p { font-size: 1.15rem; margin-bottom: 1.5rem; color: var(--text-main); line-height: 1.8; }
+        .article-content ul { font-size: 1.15rem; margin-bottom: 1.5rem; color: var(--text-main); line-height: 1.8; padding-left: 1.5rem; }
+        .article-content li { margin-bottom: 0.6rem; }
+        .article-content blockquote {
+            background: var(--bg-alt);
+            border-left: 4px solid var(--primary);
+            padding: 2rem;
+            margin: 2.5rem 0;
+            font-style: italic;
+            color: var(--text-muted);
+            border-radius: 0 16px 16px 0;
+        }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            margin-bottom: 2rem;
+            color: var(--primary);
+            font-weight: 700;
+            gap: 8px;
+            transition: transform 0.3s ease;
+        }
+        .back-link:hover { transform: translateX(-5px); }
+        .prompt-box {
+            background: var(--bg-alt);
+            padding: 2rem;
+            border-radius: 16px;
+            font-family: var(--font-body);
+            margin: 2rem 0;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow-md);
+            position: relative;
+            overflow: hidden;
+        }
+        .prompt-box::before {
+            content: "PROMPT";
+            position: absolute;
+            top: 0; right: 0;
+            background: var(--primary);
+            color: white;
+            font-size: 0.7rem;
+            padding: 4px 12px;
+            font-weight: 800;
+            border-radius: 0 0 0 12px;
+        }
+        .related-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--bg-alt);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            padding: 0.5rem 1rem;
+            font-size: 0.95rem;
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            margin: 0.5rem 0 1.5rem;
+        }
+        .related-link:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+        .script-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            font-size: 1rem;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+        }
+        .script-table th {
+            background: var(--primary);
+            color: white;
+            padding: 0.8rem 1rem;
+            text-align: left;
+            font-weight: 700;
+        }
+        .script-table td {
+            padding: 0.8rem 1rem;
+            border-bottom: 1px solid var(--glass-border);
+            color: var(--text-main);
+            background: var(--bg-alt);
+            vertical-align: top;
+        }
+        .script-table tr:last-child td { border-bottom: none; }
+        .script-table code {
+            background: rgba(0,0,0,0.07);
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 0.9rem;
+        }
+        .stat-row {
+            display: flex;
+            gap: 1rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+        .stat-card {
+            flex: 1;
+            min-width: 140px;
+            background: var(--bg-alt);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: var(--shadow-md);
+        }
+        .stat-card .number {
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: block;
+        }
+        .stat-card .label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-top: 0.3rem;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo"><a href="../index.html" style="text-decoration: none; color: inherit;">PEI.HUB</a></div>
+        <div class="nav-links">
+            <a href="../index.html#featured">精選筆記</a>
+            <a href="../index.html#lab">數位實驗室</a>
+            <a href="../index.html">關於我</a>
+        </div>
+    </nav>
+
+    <article class="article-content">
+        <a href="../index.html" class="back-link">← 返回首頁</a>
+
+        <div class="card-category">踩坑紀錄 / 自動化</div>
+        <h1>數據會說話：用 CSV 報表證明你的自動化真的在運作</h1>
+
+        <p>「腳本有在跑嗎？」「昨天新增的 30 個檔案有被整理進去嗎？」「有哪幾個檔案的格式是壞的？」這些問題，靠感覺答不了。我每天用不同的 AI 工具產出大量檔案，如果沒有辦法驗證系統在正常工作，再好的自動化也只是一個你不敢相信的黑盒子。</p>
+        <p>解法是：讓自動化每天產出一份自己的成績單。</p>
+
+        <blockquote>
+            「你不需要打開每一個檔案確認它沒問題。你只需要每天打開一份 CSV，看數字有沒有跑歪。」
+        </blockquote>
+
+        <h2>踩坑：每天早上親自巡視 100 個房間</h2>
+        <p>在建立這套系統之前，「確認自動化有沒有在運作」這件事本身就是一份全職工作。就像每天早上親自去巡視 100 個房間，逐查誰衣服沒穿好（缺 YAML）、誰是闖入的陌生人（重複檔案）——巡完你的大腦就破產了，還什麼事都沒做到。</p>
+        <p>現在的做法是：聘請一位不知疲倦的管家。每天電腦開機，管家自動幫你點名，跑完把一張清單（CSV）擺到你桌上。上面清清楚楚寫著誰缺了什麼、誰被處理掉了。你只需要花十秒鐘掃一眼。</p>
+
+        <h2>幕後的六位管家</h2>
+        <p>這位「管家」其實是六支 JavaScript 腳本組成的團隊，由 <code>vault-manager.js</code> 擔任指揮，每天開機時依序叫醒其他人：</p>
+
+        <table class="script-table">
+            <thead>
+                <tr>
+                    <th>腳本</th>
+                    <th>角色</th>
+                    <th>做什麼</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>vault-manager.js</code></td>
+                    <td>指揮官</td>
+                    <td>每日自動化入口，負責觸發審計與 Gap 分析</td>
+                </tr>
+                <tr>
+                    <td><code>audit-vault.js</code></td>
+                    <td>審計員</td>
+                    <td>掃描 Vault 中所有 Markdown 檔案，記錄狀態至 CSV</td>
+                </tr>
+                <tr>
+                    <td><code>upgrade-yaml.js</code></td>
+                    <td>格式警察</td>
+                    <td>發現缺少 YAML 前言的檔案，自動補上標準格式</td>
+                </tr>
+                <tr>
+                    <td><code>deduplicate-vault.js</code></td>
+                    <td>除錯員</td>
+                    <td>比對不同目錄的重複檔案，標記或清理</td>
+                </tr>
+                <tr>
+                    <td><code>extract-insights.js</code></td>
+                    <td>摘要機</td>
+                    <td>批量呼叫 AI，為 Wiki 文章生成精華摘要與核心洞見</td>
+                </tr>
+                <tr>
+                    <td><code>list-scripts.js</code></td>
+                    <td>盤點員</td>
+                    <td>掃描並條列所有腳本的用途、大小與更新時間</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p>這六支腳本全用 JavaScript 寫成，在本機直接執行，不呼叫任何 API，不消耗 Token，不需要網路。開機就跑，跑完就關。</p>
+
+        <h2>報表長什麼樣：今天的成績單</h2>
+        <p>所有腳本執行完畢後，輸出一份 <code>vault_manager_report.csv</code>。這份報表是整個系統的健康指數，目前追蹤的數字長這樣：</p>
+
+        <div class="stat-row">
+            <div class="stat-card">
+                <span class="number">125</span>
+                <span class="label">追蹤中的檔案總數</span>
+            </div>
+            <div class="stat-card">
+                <span class="number">3</span>
+                <span class="label">資料夾區域<br>(WIKI / 桌面 / 其他)</span>
+            </div>
+            <div class="stat-card">
+                <span class="number">1</span>
+                <span class="label">標記刪除的重複檔案</span>
+            </div>
+            <div class="stat-card">
+                <span class="number">9</span>
+                <span class="label">已生成 AI 精華摘要</span>
+            </div>
+        </div>
+
+        <h2>三個最有用的欄位</h2>
+        <p>報表有九個欄位，但三個最能反映系統是否健康：</p>
+        <ul>
+            <li><strong>WasUpgraded</strong>：這個欄位是 <code>true</code> 的檔案，代表它昨天進來時格式不合規，已被自動修正。如果某天這個數字突然暴增，代表某個 AI 工具換了輸出格式，需要調整腳本。</li>
+            <li><strong>ID（唯一身分證）</strong>：每個檔案在進入系統時會被分配一個永久 ID，例如 <code>v-1777010065274-2cbc</code>。不管你之後把檔名改成什麼，ID 不變，系統永遠認得出是同一個檔案。這就是 deduplicate-vault.js 能找出「改名重複檔」的關鍵——靠的不是檔名，而是身分。</li>
+            <li><strong>Summary / CoreInsight</strong>：這兩格是空的就代表 AI 還沒讀過這個檔案。數字慢慢被填滿的過程，就是知識庫慢慢「活起來」的過程。</li>
+        </ul>
+
+        <h2>你也可以要求 AI 幫你建這套系統</h2>
+        <p>這整套系統的核心邏輯其實不複雜。如果你也有一個常常塞入新檔案的資料夾，可以直接把這段需求丟給 AI，請它幫你寫腳本：</p>
+
+        <div class="prompt-box">
+            「幫我寫一支 Node.js 腳本，掃描指定資料夾下所有 <strong>.md 檔案</strong>，輸出一份 CSV 報表，欄位包含：唯一 ID、檔名、完整路徑、檔案大小、YAML 是否完整（true/false）、是否被自動修正（WasUpgraded）。請確保腳本具備<strong>冪等性</strong>，執行多次結果不變。」
+        </div>
+
+        <p>等等，「冪等性」這個詞聽起來很工程？沒關係，<a href="idempotency.html" style="color: var(--primary); font-weight: 600;">我有另一篇專門寫給文科生的解說</a>。簡單說就是：<strong>不管你跑幾次，資料都不會壞掉</strong>。這是讓這套報表系統值得信任的根本原因。</p>
+
+        <a href="idempotency.html" class="related-link">→ 延伸閱讀：文科生必學的防呆咒語：冪等性 (Idempotency)</a>
+
+        <p>自動化的成熟度，不是看它能做多少事，而是看它能告訴你多少事。</p>
+    </article>
+
+    <footer>
+        <p class="copyright" style="font-size: 1.1rem; margin-bottom: 1rem;">這裡是和 AI 一起玩出來的成果。希望自動化能幫我們省下時間，去好好做決定、陪親友、曬太陽 ☀️ ✨</p>
+        <p class="copyright">© 2026 Pei Chen. Built with ❤️ and AI.</p>
+
+        <div style="max-width: 600px; margin: 2rem auto; font-size: 0.85rem; color: var(--text-muted); text-align: left; padding: 1.5rem; background: rgba(0,0,0,0.03); border-radius: 8px;">
+            <h4 style="margin-bottom: 0.5rem; color: var(--text-main);">隱私權政策 (GDPR)</h4>
+            <p>本網站為個人學習紀錄空間。我們承諾：
+                1. 不主動收集您的個人識別資料。
+                2. 若未來使用 Google Analytics 等分析工具，僅用於了解瀏覽趨勢。
+                3. 您隨時可以透過瀏覽器設定管理 Cookie。
+                4. 所有技術文章與腳本僅供學術與技術交流參考。
+            </p>
+        </div>
+
+        <div class="footer-links">
+            <a href="https://github.com/pei0208">GitHub</a>
+            <a href="javascript:void(0)" onclick="alert('本站不收集您的敏感資料。所有 Cookie 僅用於系統功能。')">Privacy Policy</a>
+        </div>
+    </footer>
+
+</body>
+</html>
+<!-- v1.1 | TST 2026-04-28 | 補入：管家比喻、ID身分證說明、冪等性交叉引用 -->

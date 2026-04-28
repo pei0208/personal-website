@@ -27,7 +27,7 @@
         <div class="nav-links">
             <a href="#featured">精選筆記</a>
             <a href="#lab">數位實驗室</a>
-            <a href="#">關於我</a>
+            <a href="about/index.html">關於我</a>
         </div>
     </nav>
 
@@ -45,27 +45,26 @@
 
     <!-- Global Tag Cloud -->
     <section id="tags" style="padding: 2rem 5% 0; text-align: center;">
-        <div id="filter-status" style="margin-bottom: 1.5rem; font-size: 0.9rem; color: var(--primary); font-weight: 600; opacity: 0; transition: opacity 0.3s ease;">
-            正在顯示標籤：<span id="active-tag-name">#all</span>
-        </div>
-        <div class="tag-cloud" style="max-width: 1000px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;">
-            <span class="tag active" onclick="filterByTag('all', this)">顯示全部</span>
-            <span class="tag" onclick="filterByTag('AI工具實戰', this)">#AI工具實戰</span>
-            <span class="tag" onclick="filterByTag('低Token消耗', this)">#低Token消耗</span>
-            <span class="tag" onclick="filterByTag('工作流', this)">#工作流</span>
-            <span class="tag" onclick="filterByTag('語言邏輯', this)">#語言邏輯</span>
-            <span class="tag" onclick="filterByTag('Obsidian', this)">#Obsidian</span>
-            <span class="tag" onclick="filterByTag('知識管理', this)">#知識管理</span>
-            <span class="tag" onclick="filterByTag('自動化', this)">#自動化</span>
-            <span class="tag" onclick="filterByTag('算力分級', this)">#算力分級</span>
-            <span class="tag" onclick="filterByTag('踩坑紀錄', this)">#踩坑紀錄</span>
+        <div class="tag-cloud" style="max-width: 1000px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; pointer-events: none;">
+            <span class="tag">#Google Antigravity</span>
+            <span class="tag">#Claude Cowork</span>
+            <span class="tag">#AI工具實戰</span>
+            <span class="tag">#低Token消耗</span>
+            <span class="tag">#工作流</span>
+            <span class="tag">#語言邏輯</span>
+            <span class="tag">#Obsidian</span>
+            <span class="tag">#知識管理</span>
+            <span class="tag">#自動化</span>
+            <span class="tag">#算力分級</span>
+            <span class="tag">#踩坑紀錄</span>
+            <span class="tag">#財商</span>
         </div>
     </section>
 
     <!-- Digital Lab (Pei's Lab) -->
     <section id="lab" style="background: var(--bg-alt);">
         <div class="section-title">
-            <h2>數位實驗室 (Pei's Lab)</h2>
+            <h2>數位實驗室</h2>
             <p>與 AI 協作產出的實體工具，讓邏輯自動運轉</p>
         </div>
         <div class="grid">
@@ -121,18 +120,18 @@
         <section>
             <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3rem; max-width: 1200px; margin-left: auto; margin-right: auto;">
                 <h2 style="font-size: 2.5rem;">精選筆記</h2>
-                <a href="#" style="color: var(--primary); font-weight: 700; border-bottom: 2px solid var(--primary);">查看全部 →</a>
+                <!-- <a href="#" style="color: var(--primary); font-weight: 700; border-bottom: 2px solid var(--primary);">查看全部 →</a> -->
             </div>
 
             <div class="grid">
-                <!-- Note Card 1 -->
-                <article class="glass-card" data-tags="低Token消耗,算力分級" onclick="location.href='articles/token-economy.html'" style="cursor: pointer;">
-                    <div class="card-category">核心觀念</div>
-                    <h3 class="card-title">為什麼我開始重視「低 Token 消耗策略」？</h3>
-                    <p class="card-text">在自動化的路上，除了追求功能，如何優雅地節省成本也是一種藝術。看我如何進行算力分級。</p>
+                <!-- Note Card 1 (New) -->
+                <article class="glass-card" data-tags="財商,AI工具實戰" onclick="location.href='articles/cape-vs-fear-greed.html'" style="cursor: pointer;">
+                    <div class="card-category">投資筆記 / 思考實驗</div>
+                    <h3 class="card-title">等席勒低於 30？兩種進場策略的思考實驗</h3>
+                    <p class="card-text">同樣的資金，一個等估值便宜才買，一個等 CNN 恐慌才買。十多年後兩種策略的進場窗口有什麼差異？這不是在說模型沒用，而是這兩個指標根本在測量不同的東西。</p>
                     <div class="card-footer">
-                        <span class="tag" onclick="event.stopPropagation(); filterByTag('低Token消耗')">#低Token消耗</span>
-                        <span class="tag" onclick="event.stopPropagation(); filterByTag('算力分級')">#算力分級</span>
+                        <span class="tag" onclick="event.stopPropagation(); filterByTag('財商')">#財商</span>
+                        <span class="tag" onclick="event.stopPropagation(); filterByTag('AI工具實戰')">#AI工具實戰</span>
                     </div>
                 </article>
 
@@ -148,6 +147,28 @@
                 </article>
 
                 <!-- Note Card 3 -->
+                <article class="glass-card" data-tags="踩坑紀錄,自動化" onclick="location.href='articles/csv-reports-automation.html'" style="cursor: pointer;">
+                    <div class="card-category">踩坑紀錄 / 自動化</div>
+                    <h3 class="card-title">數據會說話：用 CSV 報表證明你的自動化真的在運作</h3>
+                    <p class="card-text">自動化最難證明的不是「它在跑」，而是「它跑對了」。文科生如何透過每日自動產出的 CSV 報表，用真實數據監控上百個 AI 工具檔案，把感覺變成數字。</p>
+                    <div class="card-footer">
+                        <span class="tag" onclick="event.stopPropagation(); filterByTag('自動化')">#自動化</span>
+                        <span class="tag" onclick="event.stopPropagation(); filterByTag('踩坑紀錄')">#踩坑紀錄</span>
+                    </div>
+                </article>
+
+                <!-- Note Card 4 -->
+                <article class="glass-card" data-tags="低Token消耗,算力分級" onclick="location.href='articles/token-economy.html'" style="cursor: pointer;">
+                    <div class="card-category">核心觀念</div>
+                    <h3 class="card-title">為什麼我開始重視「低 Token 消耗策略」？</h3>
+                    <p class="card-text">在自動化的路上，除了追求功能，如何優雅地節省成本也是一種藝術。看我如何進行算力分級。</p>
+                    <div class="card-footer">
+                        <span class="tag" onclick="event.stopPropagation(); filterByTag('低Token消耗')">#低Token消耗</span>
+                        <span class="tag" onclick="event.stopPropagation(); filterByTag('算力分級')">#算力分級</span>
+                    </div>
+                </article>
+
+                <!-- Note Card 5 -->
                 <article class="glass-card" data-tags="工作流,知識管理" onclick="location.href='articles/ai-hub.html'" style="cursor: pointer;">
                     <div class="card-category">自動化工作流</div>
                     <h3 class="card-title">我如何建立 AI_HUB：避免 AI 工具資料夾混亂</h3>
@@ -163,7 +184,6 @@
 
     <!-- Footer -->
     <footer>
-        <p class="copyright" style="font-size: 1.1rem; margin-bottom: 1rem;">這裡是和 AI 一起玩出來的成果。希望自動化能幫我們省下時間，去好好做決定、陪親友、曬太陽 ☀️ ✨</p>
         <p class="copyright">© 2026 Pei Chen. Built with ❤️ and AI.</p>
         
         <!-- GDPR / Privacy Policy Summary -->

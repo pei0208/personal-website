@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="同樣的資金，一個等席勒便宜才買，一個等 CNN 恐慌才買。十多年後兩種策略的進場窗口有什麼差異？這不是在說席勒沒用，而是兩個指標根本在測量不同的東西。">
+    <title>等席勒低於 30？兩種進場策略的思考實驗 | PEI.HUB</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        .article-content { max-width: 800px; margin: 8rem auto 4rem; padding: 0 5%; animation: fadeInUp 0.8s ease-out; }
+        .article-content h1 { font-size: clamp(2rem, 5vw, 3.5rem); margin-bottom: 1.5rem; background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .article-content h2 { font-size: 1.8rem; margin: 3rem 0 1rem; color: var(--text-main); border-left: 4px solid var(--primary); padding-left: 1rem; }
+        .article-content p { font-size: 1.15rem; margin-bottom: 1.5rem; color: var(--text-main); line-height: 1.8; }
+        .article-content ul { font-size: 1.15rem; margin-bottom: 1.5rem; color: var(--text-main); line-height: 1.8; padding-left: 1.5rem; }
+        .article-content li { margin-bottom: 0.6rem; }
+        .article-content blockquote { background: var(--bg-alt); border-left: 4px solid var(--primary); padding: 2rem; margin: 2.5rem 0; font-style: italic; color: var(--text-muted); border-radius: 0 16px 16px 0; }
+        .back-link { display: inline-flex; align-items: center; margin-bottom: 2rem; color: var(--primary); font-weight: 700; gap: 8px; transition: transform 0.3s ease; }
+        .back-link:hover { transform: translateX(-5px); }
+        .chart-box { margin: 2.5rem 0; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 24px rgba(0,0,0,0.08); border: 1px solid var(--glass-border, #e2e8f0); }
+        .chart-box svg { width: 100%; height: auto; display: block; }
+        .chart-caption { font-size: 0.85rem; color: var(--text-muted); padding: 0.8rem 1.2rem; background: var(--bg-alt); border-top: 1px solid var(--glass-border, #e2e8f0); line-height: 1.6; }
+        .chart-caption a { color: var(--primary); }
+        .notice-box { background: var(--bg-alt); border: 1px solid var(--glass-border,#e2e8f0); border-left: 4px solid #f59e0b; border-radius: 0 12px 12px 0; padding: 1.2rem 1.5rem; margin: 2rem 0; font-size: 1rem; color: var(--text-muted); }
+        .notice-box strong { color: var(--text-main); }
+        .player-card { background: var(--bg-alt); border: 1px solid var(--glass-border,#e2e8f0); border-radius: 16px; padding: 1.5rem 2rem; margin: 1.5rem 0; box-shadow: 0 2px 12px rgba(0,0,0,0.04); }
+        .player-card h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.8rem; color: var(--primary); }
+        .player-card p, .player-card ul { font-size: 1.05rem; margin-bottom: 0.5rem; }
+        .disclaimer { font-size: 0.9rem; color: var(--text-muted); background: var(--bg-alt); border-radius: 8px; padding: 1rem 1.5rem; margin: 2rem 0; border: 1px solid var(--glass-border,#e2e8f0); }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo"><a href="../index.html" style="text-decoration:none;color:inherit">PEI.HUB</a></div>
+        <div class="nav-links">
+            <a href="../index.html#featured">精選筆記</a>
+            <a href="../index.html#lab">數位實驗室</a>
+            <a href="../index.html">關於我</a>
+        </div>
+    </nav>
+
+    <article class="article-content">
+        <a href="../index.html" class="back-link">← 返回首頁</a>
+        <div class="card-category">投資筆記 / 美股</div>
+        <h1>等席勒低於 30？兩種進場策略的思考實驗</h1>
+
+        <p>很多長期投資人都有一個聽起來很理性的計畫：「等美股真的便宜，我再進場。」他們打開 Shiller CAPE（席勒本益比），心想——低於某個數字，才叫做合理。</p>
+        <p>聽起來有紀律、有原則。但這種做法在過去十多年有一個值得思考的結果：<strong>錢存了很多，股票買得很少。</strong></p>
+        <p>所以我做了一個思考實驗：兩個手上有一模一樣資金的人，一個等席勒訊號，一個等 CNN 恐懼貪婪訊號。誰的長期部位比較大？</p>
+
+        <blockquote>「長期投資真正拉開差距的，不是誰買在最低點，而是誰在市場最難受的時候，還有一套規則讓自己買得下去。」</blockquote>
+
+        <div class="notice-box">
+            <strong>⚠ 說明：</strong>這是一個概念性的思考實驗，不是有精確報酬數字的量化回測。文中「比較好」、「更容易累積部位」都是根據近十多年美股走勢的定性推論，供參考思考，不構成投資建議。
+        </div>
+
+        <h2>先認識兩位選手</h2>
+        <div class="player-card">
+            <h3>🅐 席勒派：估值便宜才買</h3>
+            <p>原則：只有當 Shiller CAPE 低於 30，才覺得美股「比較合理」，願意進場。CAPE 越低，買得越兇。市場貴的時候，寧可抱現金等待。</p>
+            <p>這種人相信的是：「我不追高，我等真正便宜。」聽起來有紀律，也確實有它的邏輯。</p>
+        </div>
+        <div class="player-card">
+            <h3>🅑 CNN 派：市場恐慌才買</h3>
+            <p>原則：CNN 恐懼貪婪指數掉進恐懼區（35 以下）就開始買，極度恐懼（20 以下）就加碼。不太管估值，只管市場是不是正在失控。</p>
+            <p>這種人相信的是：「大家越害怕，我越撿。」看的不是股價貴不貴，而是市場有沒有崩潰失衡。</p>
+        </div>
+
+        <h2>兩種策略，在 2011–2026 的進場窗口？</h2>
+        <p>CNN Fear & Greed Index 的可靠資料從 2011 年起才有完整紀錄，以下對比以此為起點。把兩個策略攤在同一條時間軸上：</p>
+
+        <!-- SVG 1 -->
+        <div class="chart-box">
+            <svg viewBox="0 0 780 420" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
+              <rect width="780" height="420" fill="#ffffff" rx="0"/>
+              <text x="390" y="30" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">進場窗口對比：席勒派 vs CNN 派（2011–2026）</text>
+              <text x="390" y="48" text-anchor="middle" font-size="11" fill="#94a3b8">色塊 = 各策略可以進場的時段｜⬤ = 市場恐慌事件</text>
+              <!-- CAPE lane -->
+              <text x="8" y="94" font-size="12" font-weight="700" fill="#b45309">席勒派</text>
+              <text x="8" y="108" font-size="10" fill="#92400e">CAPE &lt; 30</text>
+              <rect x="108" y="72" width="638" height="44" fill="#fef3c7" rx="6" stroke="#fde68a" stroke-width="1"/>
+              <rect x="108" y="72" width="262" height="44" fill="#f59e0b" opacity="0.85" rx="6"/>
+              <text x="239" y="98" text-anchor="middle" font-size="10.5" font-weight="600" fill="white">2011–2016　CAPE ≈ 20–28</text>
+              <rect x="437" y="72" width="18" height="44" fill="#f59e0b" opacity="0.8" rx="3"/>
+              <!-- 2020 席勒窗口：放大為22px，CAPE在此跌至24.82 -->
+              <rect x="499" y="72" width="22" height="44" fill="#f59e0b" opacity="0.85" rx="3"/>
+              <rect x="575" y="72" width="34" height="44" fill="#f59e0b" opacity="0.6" rx="3"/>
+              <!-- Timeline -->
+              <line x1="108" y1="172" x2="746" y2="172" stroke="#cbd5e1" stroke-width="1.5"/>
+              <g font-size="10" fill="#64748b" text-anchor="middle">
+                <line x1="108" y1="169" x2="108" y2="175" stroke="#94a3b8" stroke-width="1.5"/><text x="108" y="185">2011</text>
+                <line x1="193" y1="169" x2="193" y2="175" stroke="#94a3b8" stroke-width="1.5"/><text x="193" y="185">2013</text>
+                <line x1="278" y1="169" x2="278" y2="175" stroke="#94a3b8" stroke-width="1.5"/><text x="278" y="185">2015</text>
+                <line x1="363" y1="169" x2="363" y2="175" stroke="#94a3b8" stroke-width="1.5"/><text x="363" y="185">2017</text>
+                <line x1="448" y1="169" x2="448" y2="175" stroke="#94a3b8" stroke-width="1.5"/><text x="448" y="185">2019</text>
+                <line x1="533" y1="169" x2="533" y2="175" stroke="#94a3b8" stroke-width="1.5"/><text x="533" y="185">2021</text>
+                <line x1="618" y1="169" x2="618" y2="175" stroke="#94a3b8" stroke-width="1.5"/><text x="618" y="185">2023</text>
+                <line x1="703" y1="169" x2="703" y2="175" stroke="#94a3b8" stroke-width="1.5"/><text x="703" y="185">2025</text>
+              </g>
+              <!-- Fear events -->
+              <circle cx="136" cy="172" r="5" fill="#ef4444"/>
+              <line x1="136" y1="162" x2="136" y2="155" stroke="#ef4444" stroke-width="1" stroke-dasharray="2"/>
+              <text x="136" y="151" text-anchor="middle" font-size="9" fill="#ef4444">歐債</text>
+              <circle cx="292" cy="172" r="5" fill="#ef4444"/>
+              <line x1="292" y1="182" x2="292" y2="189" stroke="#ef4444" stroke-width="1" stroke-dasharray="2"/>
+              <text x="292" y="197" text-anchor="middle" font-size="9" fill="#ef4444">成長疑慮</text>
+              <circle cx="446" cy="172" r="5" fill="#ef4444"/>
+              <line x1="446" y1="162" x2="446" y2="155" stroke="#ef4444" stroke-width="1" stroke-dasharray="2"/>
+              <text x="446" y="151" text-anchor="middle" font-size="9" fill="#ef4444">升息恐慌</text>
+              <circle cx="506" cy="172" r="5" fill="#ef4444"/>
+              <line x1="506" y1="182" x2="506" y2="189" stroke="#ef4444" stroke-width="1" stroke-dasharray="2"/>
+              <text x="506" y="197" text-anchor="middle" font-size="9" fill="#ef4444">COVID</text>
+              <circle cx="584" cy="172" r="5" fill="#ef4444"/>
+              <line x1="584" y1="162" x2="584" y2="155" stroke="#ef4444" stroke-width="1" stroke-dasharray="2"/>
+              <text x="584" y="151" text-anchor="middle" font-size="9" fill="#ef4444">升息通膨</text>
+              <circle cx="712" cy="172" r="5" fill="#ef4444"/>
+              <line x1="712" y1="182" x2="712" y2="189" stroke="#ef4444" stroke-width="1" stroke-dasharray="2"/>
+              <text x="712" y="197" text-anchor="middle" font-size="9" fill="#ef4444">關稅疑慮</text>
+              <!-- CNN lane -->
+              <text x="8" y="244" font-size="12" font-weight="700" fill="#4338ca">CNN 派</text>
+              <text x="8" y="258" font-size="10" fill="#3730a3">F&amp;G &lt; 35</text>
+              <rect x="108" y="222" width="638" height="44" fill="#eef2ff" rx="6" stroke="#c7d2fe" stroke-width="1"/>
+              <rect x="122" y="222" width="28" height="44" fill="#6366f1" opacity="0.9" rx="3"/>
+              <rect x="278" y="222" width="56" height="44" fill="#6366f1" opacity="0.9" rx="3"/>
+              <rect x="437" y="222" width="22" height="44" fill="#6366f1" opacity="0.9" rx="3"/>
+              <rect x="487" y="222" width="22" height="44" fill="#6366f1" opacity="0.9" rx="3"/>
+              <rect x="575" y="222" width="56" height="44" fill="#6366f1" opacity="0.9" rx="3"/>
+              <rect x="703" y="222" width="26" height="44" fill="#6366f1" opacity="0.9" rx="3"/>
+              <!-- Note -->
+              <rect x="108" y="292" width="638" height="74" fill="#f8fafc" rx="8" stroke="#e2e8f0"/>
+              <text x="124" y="314" font-size="11" fill="#64748b">⚠ 席勒派 2017 年後 CAPE 持續高於 30，不容易新增部位。</text>
+              <text x="124" y="336" font-size="11" fill="#64748b">CNN 派在每次恐慌都有窗口，多數窗口與席勒派重疊。</text>
+              <text x="124" y="356" font-size="10" fill="#94a3b8">* 概念示意，非精確回測。歷史不代表未來績效，投資請自行判斷。</text>
+            </svg>
+            <div class="chart-caption">
+                圖一：2011–2026 年進場窗口對比。席勒派以 CAPE &lt; 30 為進場條件；CNN 派以 Fear &amp; Greed Index &lt; 35（恐懼區）為條件。
+                CNN 指數資料來源：<a href="https://www.cnn.com/markets/fear-and-greed" target="_blank">CNN Business Fear &amp; Greed Index</a>（2011年起有完整紀錄）。
+                CAPE 資料來源：<a href="https://shillerdata.com/" target="_blank">Robert Shiller Data</a>。概念示意圖，非精確回測數字。
+            </div>
+        </div>
+
+        <h2>2016 年後：指標顯示「太貴了」，然後呢？</h2>
+        <p>2016 年是一個有趣的分水嶺，不只是席勒 CAPE 開始長期站在 30 以上，連巴菲特指數（股市總市值／GDP）也突破 130%，遠高於歷史範圍。</p>
+        <p>但之後發生什麼事？S&amp;P 500 從 2016 年到 2026 年漲了約 3～4 倍。</p>
+        <p>這不是說指標失靈了。席勒 CAPE 的意義從來不是「現在要崩了」，而是「未來十年的預期報酬可能比較低」——這個預測在邏輯上並沒有錯。<strong>但如果把它解讀成「現在不能買」，這十年累積的部位可能相對有限。</strong></p>
+
+        <h2>2025 年：CNN 派的真正優勢所在</h2>
+        <p>時間來到 2025 年。CAPE 依然在 36 以上，席勒派沒有訊號——市場依然貴，沒有出手的理由。但 CNN 恐懼貪婪指數在 2025 年初和 2026 年 4 月的關稅恐慌期間，分別出現了深度恐慌訊號。</p>
+        <p>這才是 CNN 派的真正優勢：在「高估時代」，席勒派只能沉默，CNN 派依然能捕捉每一次情緒崩潰後的短期反彈窗口。當然，代價也要說清楚：<strong>用 CNN 訊號在高估期進場，你承擔的是高估值下的情緒反彈，而不是低估值帶來的安全邊際。</strong>反彈之後，你依然在一個貴的市場裡。</p>
+
+        <h2>模型沒有錯，是我們要學會組合</h2>
+        <p>席勒和 CNN 兩個模型都沒有錯。它們只是在測量不同的東西：席勒 CAPE 測量的是長期估值偏離，CNN 恐懼貪婪指數測量的是短期情緒極端。一個解釋長期背景，一個捕捉短期窗口。</p>
+        <p>更聰明的投資人還可以再加進信用利差、就業數據、聯準會政策方向——用更多維度的交叉確認，讓每一次進場都更有把握。指標不是為了告訴你答案，而是讓你在做決定的時候，手邊有一套可以對話的語言。不只是賺得到，還要<strong>賺得安心</strong>。</p>
+
+        <h2>席勒是房屋鑑價師，CNN 是拍賣場的尖叫聲</h2>
+        <p>這兩個指標根本在測量不同的東西，搞混了就會用錯工具。</p>
+        <p>席勒本益比告訴你：<strong>這個市場以歷史標準來說貴不貴。</strong> 它很適合判斷未來十年報酬可能高還是低，但它不擅長告訴你「今天是不是有人在急著賤賣」。</p>
+        <p>CNN 恐懼貪婪告訴你：<strong>現在市場情緒是不是失控了。</strong> 它不在乎估值，只在乎恐慌程度。</p>
+        <p>如果你是要實際買進股票的人，後者常常更有直接用途——因為它告訴你的是「現在有沒有人在殺低賣出」，而不是「這個市場理論上應該值多少」。</p>
+
+        <h2>那席勒就沒用了？不是。兩個分工才對</h2>
+        <p>席勒的真正價值是：<strong>告訴你要不要太衝、要不要留子彈。</strong></p>
+        <ul>
+            <li>市場高估（席勒高）＋ CNN 恐慌 → 中度加碼，不要 all-in</li>
+            <li>市場估值已回落（席勒低）＋ CNN 極度恐懼 → 這才是可以開大火力的時刻</li>
+        </ul>
+        <p>席勒負責踩煞車，CNN 負責踩油門。單看任何一個，都容易偏掉。</p>
+
+        <h2>等完美低點，也有它的機會成本</h2>
+        <p>保守等待和減少進場次數，有時候是同一件事。在美股這種「長期向上、短期常嚇人」的市場裡，如果只願意在「超便宜」時進場，在估值長期偏高的時代很可能得到的是：很漂亮的現金餘額、相對有限的股票部位、以及踏空的機會成本。</p>
+        <p>真正可執行的策略，應該讓你在平常慢慢買，在恐慌時敢多買，在高估時懂得保留子彈。這樣，指標才不是拿來增加焦慮，而是幫你建立節奏。</p>
+
+        <div class="disclaimer">⚠ 本文為個人學習與思考紀錄，不構成任何投資建議。歷史走勢不代表未來績效，投資前請謹慎評估個人風險承受度。</div>
+    </article>
+
+    <footer>
+        <p class="copyright">© 2026 Pei Chen. Built with ❤️ and AI.</p>
+        
+        <!-- GDPR / Privacy Policy Summary -->
+        <div style="max-width: 600px; margin: 2rem auto; font-size: 0.85rem; color: var(--text-muted); text-align: left; padding: 1.5rem; background: rgba(0,0,0,0.03); border-radius: 8px;">
+            <h4 style="margin-bottom: 0.5rem; color: var(--text-main);">隱私權政策 (GDPR)</h4>
+            <p>本網站為個人學習紀錄空間。我們承諾：
+                1. 不主動收集您的個人識別資料。
+                2. 若未來使用 Google Analytics 等分析工具，僅用於了解瀏覽趨勢。
+                3. 您隨時可以透過瀏覽器設定管理 Cookie。
+                4. 所有技術文章與腳本僅供學術與技術交流參考。
+            </p>
+        </div>
+
+        <div class="footer-links">
+            <a href="https://github.com/pei0208">GitHub</a>
+            <a href="javascript:void(0)" onclick="alert('本站不收集您的敏感資料。所有 Cookie 僅用於系統功能。')">Privacy Policy</a>
+        </div>
+    </footer>
+</body>
+</html>
+<!-- v2.1 | TST 2026-04-28 | 移除SVG計數器徽章；中性化標題與正文語氣 -->

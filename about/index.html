@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pei Chen — 關於我 | PEI.HUB</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="../style.css">
+    
+    <style>
+        /* 保留功能性與結構微調的 CSS */
+        .hero-badge { display:inline-block; margin-top:1rem; background:rgba(255,255,255,0.15); border:0.5px solid rgba(255,255,255,0.3); color:var(--text-main); font-size:0.82rem; padding:0.35rem 1.1rem; border-radius:99px; }
+        .stats-hero { display:flex; justify-content:center; gap:2rem; margin-top:2rem; flex-wrap:wrap; }
+        .stat { text-align:center; }
+        .s-num { font-size:2rem; font-weight:700; color:var(--primary); font-family:var(--font-heading); }
+        .s-lbl { font-size:0.8rem; color:var(--text-muted); margin-top:4px; }
+        
+        .t-icon { width:48px; height:48px; border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 1rem; font-size:24px; background:var(--bg-alt); }
+        .t-title { font-size:1.1rem; font-weight:700; color:var(--text-main); font-family:var(--font-heading); margin-bottom: 0.2rem; }
+        .t-sub { font-size:0.75rem; color:var(--text-muted); letter-spacing:1px; margin-bottom:1rem; text-transform:uppercase; }
+        .t-list { text-align:left; font-size:0.9rem; color:var(--text-main); padding-left:1.2rem; margin-bottom:1.5rem; }
+        .t-list li { margin-bottom:0.5rem; }
+        
+        /* Portfolio specifics */
+        .p-thumb { width:100%; height:120px; overflow:hidden; background:var(--bg-alt); display:flex; align-items:center; justify-content:center; border-radius: var(--radius-md) var(--radius-md) 0 0; }
+        .p-thumb svg { width:100%; height:120px; }
+        .p-head { padding:1rem; display:flex; align-items:center; justify-content:space-between; gap:0.5rem; }
+        .p-head-left { display:flex; align-items:center; gap:0.6rem; min-width:0; }
+        .p-dot { width:10px; height:10px; border-radius:50%; flex-shrink:0; }
+        .p-name { font-size:1rem; font-weight:600; color:var(--text-main); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+        .p-sub { font-size:0.8rem; color:var(--text-muted); margin-top:2px; }
+        .chevron { font-size:12px; color:var(--text-muted); transition:transform 0.25s; flex-shrink:0; }
+        .glass-card.open .chevron { transform:rotate(180deg); }
+        
+        /* Expandable body */
+        .p-body { max-height:0; overflow:hidden; transition:max-height 0.4s ease; }
+        .glass-card.open .p-body { max-height:600px; }
+        .p-inner { padding:0.8rem 1rem 1.2rem; border-top:1px solid var(--glass-border); text-align:left; }
+        .p-item { display:flex; align-items:flex-start; gap:0.5rem; margin-bottom:0.6rem; }
+        .p-bullet { width:5px; height:5px; border-radius:50%; background:var(--primary); margin-top:8px; flex-shrink:0; }
+        .p-text { font-size:0.9rem; color:var(--text-main); line-height:1.6; }
+        .p-tag-row { display:flex; flex-wrap:wrap; gap:6px; margin-top:1rem; }
+        
+        /* Gallery thumbnails */
+        .p-gallery-row { display:flex; gap:8px; padding:0.8rem 1rem 0.5rem; overflow-x:auto; scrollbar-width:none; border-top:1px solid var(--glass-border); }
+        .p-gallery-row::-webkit-scrollbar { display:none; }
+        .p-gthumb { width:64px; height:44px; object-fit:cover; border-radius:6px; cursor:pointer; border:2px solid transparent; flex-shrink:0; transition:all 0.2s; opacity:0.8; }
+        .p-gthumb:hover { opacity:1; border-color:var(--primary); transform:scale(1.05); }
+        
+        /* Lightbox styles */
+        .img-lightbox { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.85); z-index:9500; align-items:center; justify-content:center; flex-direction:column; padding:1rem; backdrop-filter:blur(5px); }
+        .img-lightbox.active { display:flex; }
+        .lightbox-img-wrap { position:relative; max-width:1000px; width:100%; display:flex; align-items:center; justify-content:center; }
+        .lightbox-img-wrap img { max-width:100%; max-height:80vh; border-radius:8px; object-fit:contain; box-shadow:var(--shadow-xl); }
+        .lb-nav { position:absolute; top:50%; transform:translateY(-50%); background:rgba(255,255,255,0.15); border:none; color:#fff; font-size:24px; width:48px; height:48px; border-radius:50%; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:background 0.2s; flex-shrink:0; backdrop-filter:blur(4px); }
+        .lb-nav:hover { background:rgba(255,255,255,0.3); }
+        .lb-prev { left:-60px; } .lb-next { right:-60px; }
+        .lb-close { position:fixed; top:1.5rem; right:1.5rem; background:rgba(255,255,255,0.15); border:none; color:#fff; font-size:20px; width:44px; height:44px; border-radius:50%; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:background 0.2s; z-index:9600; }
+        .lb-close:hover { background:rgba(255,255,255,0.3); }
+        .lb-caption { margin-top:1.2rem; font-size:0.9rem; color:rgba(255,255,255,0.9); text-align:center; }
+        .lb-dots { display:flex; gap:8px; margin-top:1rem; justify-content:center; }
+        .lb-dot { width:8px; height:8px; border-radius:50%; background:rgba(255,255,255,0.3); border:none; cursor:pointer; padding:0; transition:background 0.2s; }
+        .lb-dot.active { background:#fff; }
+        
+        /* Modal */
+        .modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.65); z-index:9000; align-items:center; justify-content:center; padding:2rem; backdrop-filter:blur(5px); }
+        .modal-overlay.active { display:flex; }
+        .modal-box { background:var(--bg-main); border-radius:var(--radius-lg); width:100%; max-width:1000px; height:85vh; display:flex; flex-direction:column; overflow:hidden; box-shadow:var(--shadow-xl); }
+        .modal-header { display:flex; align-items:center; justify-content:space-between; padding:1rem 1.5rem; border-bottom:1px solid var(--glass-border); background:var(--bg-alt); flex-shrink:0; }
+        .modal-title { font-size:1rem; font-weight:600; color:var(--text-main); }
+        .modal-close { width:36px; height:36px; border:none; background:rgba(0,0,0,0.05); border-radius:50%; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:18px; color:var(--text-main); transition:background 0.2s; }
+        .modal-close:hover { background:rgba(0,0,0,0.1); }
+        .modal-iframe { flex:1; border:none; width:100%; }
+
+        /* Helpers */
+        .link-card { cursor:pointer; }
+        .p-open-btn { display:inline-flex; align-items:center; gap:8px; margin-top:1rem; padding:8px 16px; border-radius:var(--radius-full); background:var(--primary); color:#fff; font-size:0.85rem; font-weight:600; border:none; cursor:pointer; transition:all 0.2s; }
+        .p-open-btn:hover { background:var(--primary-dark); transform:translateY(-2px); box-shadow:var(--shadow-md); }
+        
+        @media (max-width: 768px) {
+            .lb-prev { left:10px; }
+            .lb-next { right:10px; }
+            .modal-overlay { padding: 0.5rem; }
+            .modal-box { height: 95vh; border-radius: var(--radius-md); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo"><a href="../index.html" style="text-decoration: none; color: inherit;">PEI.HUB</a></div>
+        <div class="nav-links">
+            <a href="../index.html#featured">精選筆記</a>
+            <a href="../index.html#lab">數位實驗室</a>
+            <a href="../about/index.html">關於我</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero" style="padding-top: 6rem; padding-bottom: 4rem;">
+        <h1>用精確語義加速 AI 開發<br><span style="color:var(--text-main); font-size: 0.7em;">跨界整合 × 數據探索</span></h1>
+        <div class="hero-badge">📍 黃仁勳指出 AI 時代文科生更具優勢</div>
+        
+        <div class="stats-hero">
+            <div class="stat"><div class="s-num">20+</div><div class="s-lbl">國內外實體與線上展會</div></div>
+            <div class="stat"><div class="s-num">80%</div><div class="s-lbl">跨國英文詢價單 ↑</div></div>
+            <div class="stat"><div class="s-num">120萬</div><div class="s-lbl">年度客服成本 ↓</div></div>
+        </div>
+    </header>
+
+    <main style="max-width: 1200px; margin: 0 auto; padding: 2rem 5% 6rem;">
+        
+        <!-- 三項核心特質 -->
+        <section style="margin-bottom: 6rem;">
+            <div style="margin-bottom: 3rem; text-align: center;">
+                <h2 style="font-size: 2.2rem;">三項核心特質</h2>
+                <p style="color: var(--text-muted); margin-top: 0.5rem;">ABOUT ME</p>
+            </div>
+            
+            <div class="grid">
+                <!-- Card 1 -->
+                <div class="glass-card" style="text-align: center;">
+                    <div class="t-icon">🤖</div>
+                    <div class="t-title">AI 自動化實作者</div>
+                    <div class="t-sub">AI AUTOMATION</div>
+                    <ul class="t-list">
+                        <li>Node.js 腳本，自動審計/JS 冪等性/YAML/AI 摘要</li>
+                        <li>自動化知識庫同步與管理，節省大量手動時間</li>
+                        <li>運用 LLM 處理大量文字分類與轉換工作</li>
+                    </ul>
+                    <div class="card-footer" style="justify-content: center;">
+                        <span class="tag">#Node.js</span><span class="tag">#Automation</span><span class="tag">#LLM</span>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="glass-card" style="text-align: center;">
+                    <div class="t-icon">📊</div>
+                    <div class="t-title">數據洞察力</div>
+                    <div class="t-sub">DATA INSIGHT</div>
+                    <ul class="t-list">
+                        <li>GA4 / GSC 月度行銷儀表板，國際詢價單成長 80%</li>
+                        <li>精準定位問題來源，以數據支撐決策</li>
+                        <li>印刷物統整與議價，採購成本降低 66%</li>
+                    </ul>
+                    <div class="card-footer" style="justify-content: center;">
+                        <span class="tag">#GA4</span><span class="tag">#SEO/AEO</span><span class="tag">#Data Analysis</span>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="glass-card" style="text-align: center;">
+                    <div class="t-icon">⛩️</div>
+                    <div class="t-title">跨界整合視角</div>
+                    <div class="t-sub">CROSS-DOMAIN</div>
+                    <ul class="t-list">
+                        <li>設計 × 健管 × 行銷 × 投資 × 照護 × 自動化的綜合視角</li>
+                        <li>把複雜技術翻譯成「人能聽懂的話」，讓工具變溫暖</li>
+                        <li>健康事業管理碩士進修中，持續擴張跨領域連結</li>
+                    </ul>
+                    <div class="card-footer" style="justify-content: center;">
+                        <span class="tag">#跨界</span><span class="tag">#技術翻譯</span><span class="tag">#專案管理</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 作品集精選 -->
+        <section>
+            <div style="margin-bottom: 3rem; text-align: center;">
+                <h2 style="font-size: 2.2rem;">作品集精選</h2>
+                <p style="color: var(--text-muted); margin-top: 0.5rem;">點擊卡片展開細節與畫廊</p>
+            </div>
+            
+            <div class="grid">
+                
+                <!-- 1 數位行銷 -->
+                <article class="glass-card" style="padding:0; cursor:pointer;" onclick="togglePort(this)">
+                    <div class="p-thumb">
+                        <svg viewBox="0 0 280 90" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="280" height="90" fill="#EEF4FC"/>
+                            <rect x="30" y="55" width="22" height="24" rx="2" fill="#B5D4F4"/>
+                            <rect x="58" y="42" width="22" height="37" rx="2" fill="#85B7EB"/>
+                            <rect x="86" y="30" width="22" height="49" rx="2" fill="#378ADD"/>
+                            <rect x="114" y="18" width="22" height="61" rx="2" fill="#185FA5"/>
+                            <polyline points="41,54 69,41 97,29 125,17" stroke="#1D9E75" stroke-width="2" fill="none" stroke-linecap="round"/>
+                            <rect x="160" y="20" width="90" height="18" rx="3" fill="#185FA5"/>
+                            <text x="205" y="32" text-anchor="middle" font-size="9" fill="#fff" font-family="var(--font-body)">SEO · GA4 · 預算規劃</text>
+                            <text x="205" y="55" text-anchor="middle" font-size="8" fill="#378ADD" font-family="var(--font-body)">國貿局補助 300萬核定</text>
+                            <text x="205" y="68" text-anchor="middle" font-size="8" fill="#378ADD" font-family="var(--font-body)">詢價單年成長 80%</text>
+                        </svg>
+                    </div>
+                    <div class="p-head">
+                        <div class="p-head-left"><div class="p-dot" style="background:#185FA5"></div><div><div class="p-name">數位行銷架構</div><div class="p-sub">SEO · 年度計畫 · 預算控管</div></div></div>
+                        <div class="chevron">▼</div>
+                    </div>
+                    <div class="p-body">
+                        <div class="p-gallery-row">
+                            <img class="p-gthumb" src="詢價單.png" onclick="openGallery(event,0,0)" title="詢價單成長數據">
+                            <img class="p-gthumb" src="數據分析.png" onclick="openGallery(event,0,1)" title="GA4 數據分析">
+                            <img class="p-gthumb" src="數據分析2.png" onclick="openGallery(event,0,2)" title="GA4 數據分析2">
+                            <img class="p-gthumb" src="數據分析3.png" onclick="openGallery(event,0,3)" title="GA4 數據分析3">
+                            <img class="p-gthumb" src="廣編稿.png" onclick="openGallery(event,0,4)" title="廣編稿版位">
+                            <img class="p-gthumb" src="關鍵字.png" onclick="openGallery(event,0,5)" title="關鍵字研究">
+                            <img class="p-gthumb" src="經費控管核銷.png" onclick="openGallery(event,0,6)" title="經費控管核銷">
+                        </div>
+                        <div class="p-inner">
+                            <div class="p-item"><div class="p-bullet"></div><div class="p-text">規劃年度行銷預算與執行時程，補助款與自籌款雙軌控管</div></div>
+                            <div class="p-item"><div class="p-bullet"></div><div class="p-text">建立 SEO Landing Page 架構，整合關鍵字廣告與廣編稿投放</div></div>
+                            <div class="p-item"><div class="p-bullet"></div><div class="p-text">成功申請經濟部國貿局補助計畫，核定 300 萬元</div></div>
+                            <div class="p-item"><div class="p-bullet"></div><div class="p-text">導入 GA4、GSC 追蹤，定期產出成效分析報告</div></div>
+                            <div class="p-tag-row"><span class="tag">#SEO/AEO</span><span class="tag">#GA4</span><span class="tag">#預算規劃</span></div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 2 展覽 -->
+                <article class="glass-card" style="padding:0; cursor:pointer;" onclick="togglePort(this)">
+                    <div class="p-thumb">
+                        <svg viewBox="0 0 280 90" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="280" height="90" fill="#E8F5F0"/>
+                            <rect x="20" y="15" width="80" height="60" rx="3" fill="#9FE1CB" stroke="#1D9E75" stroke-width="1"/>
+                            <rect x="30" y="22" width="25" height="18" rx="2" fill="#1D9E75" opacity="0.7"/>
+                            <rect x="62" y="22" width="25" height="18" rx="2" fill="#1D9E75" opacity="0.7"/>
+                            <rect x="30" y="46" width="60" height="10" rx="2" fill="#0F6E56" opacity="0.5"/>
+                            <line x1="118" y1="20" x2="118" y2="50" stroke="#085041" stroke-width="1.5"/>
+                            <polygon points="118,20 130,26 118,32" fill="#1D9E75"/>
+                            <text x="155" y="28" font-size="8" fill="#0F6E56" font-family="var(--font-body)">🇩🇪 Euroshop / EuroCIS</text>
+                            <text x="155" y="42" font-size="8" fill="#0F6E56" font-family="var(--font-body)">🇦🇪 GITEX Dubai</text>
+                            <text x="155" y="56" font-size="8" fill="#0F6E56" font-family="var(--font-body)">🇬🇧 RBTE London</text>
+                            <text x="155" y="70" font-size="8" fill="#0F6E56" font-family="var(--font-body)">🇫🇷 Equipmag Paris</text>
+                        </svg>
+                    </div>
+                    <div class="p-head">
+                        <div class="p-head-left"><div class="p-dot" style="background:#1D9E75"></div><div><div class="p-name">國內外展覽承辦</div><div class="p-sub">德國 · 杜拜 · 英國 · 台灣</div></div></div>
+                        <div class="chevron">▼</div>
+                    </div>
+                    <div class="p-body">
+                        <div class="p-gallery-row">
+                            <img class="p-gthumb" src="exhibition.png" onclick="openGallery(event,1,0)" title="攤位 3D 設計圖">
+                            <img class="p-gthumb" src="exhibition2.png" onclick="openGallery(event,1,1)" title="攤位平面配置圖">
+                        </div>
+                        <div class="p-inner">
+                            <div class="p-item"><div class="p-bullet"></div><div class="p-text">EuroCIS、Embedded World、GITEX 等 10 場以上國際展會</div></div>
+                            <div class="p-item"><div class="p-bullet"></div><div class="p-text">負責攤位平面規劃、視覺輸出製作、產品定位與動線設計</div></div>
+                            <div class="p-item"><div class="p-bullet"></div><div class="p-text">以同業 1/3 單位面積費用完成攤位裝潢，兼顧視覺與預算</div></div>
+                            <div class="p-tag-row"><span class="tag">#展覽規劃</span><span class="tag">#攤位設計</span><span class="tag">#跨國協調</span></div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 3 官網UX -->
+                <article class="glass-card" style="padding:0; cursor:pointer;" onclick="togglePort(this)">
+                    <div class="p-thumb">
+                        <svg viewBox="0 0 280 90" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="280" height="90" fill="#FDF8EE"/>
+                            <rect x="20" y="12" width="150" height="66" rx="4" fill="#fff" stroke="#ddd" stroke-width="1"/>
+                            <rect x="20" y="12" width="150" height="16" rx="4" fill="#f0f0f0"/>
+                            <circle cx="30" cy="20" r="3" fill="#f87171"/>
+                            <circle cx="40" cy="20" r="3" fill="#fbbf24"/>
+                            <circle cx="50" cy="20" r="3" fill="#34d399"/>
+                            <rect x="58" y="16" width="72" height="8" rx="3" fill="#e5e7eb"/>
+                            <rect x="28" y="34" width="55" height="6" rx="2" fill="#185FA5" opacity="0.7"/>
+                            <rect x="28" y="44" width="130" height="4" rx="1" fill="#e5e7eb"/>
+                            <rect x="28" y="51" width="100" height="4" rx="1" fill="#e5e7eb"/>
+                            <rect x="28" y="58" width="40" height="12" rx="3" fill="#1D9E75" opacity="0.8"/>
+                            <rect x="185" y="18" width="70" height="56" rx="6" fill="#fff" stroke="#ddd" stroke-width="1"/>
+                            <rect x="185" y="18" width="70" height="10" rx="6" fill="#f0f0f0"/>
+                            <rect x="193" y="32" width="54" height="4" rx="1" fill="#185FA5" opacity="0.6"/>
+                            <rect x="193" y="40" width="54" height="3" fill="#e5e7eb"/>
+                            <rect x="193" y="46" width="40" height="3" fill="#e5e7eb"/>
+                            <rect x="193" y="56" width="30" height="8" rx="2" fill="#1D9E75" opacity="0.7"/>
+                            <text x="220" y="85" text-anchor="middle" font-size="8" fill="#BA7517" font-family="var(--font-body)">RWD 響應式</text>
+                        </svg>
+                    </div>
+                    <div class="p-head">
+                        <div class="p-head-left"><div class="p-dot" style="background:#BA7517"></div><div><div class="p-name">官網與 UX 規劃</div><div class="p-sub">RWD · Sitemap · UI</div></div></div>
+                        <div class="chevron">▼</div>
+                    </div>
+                    <div class="p-body">
+                        <div class="p-inner">
+                            <div class="p-item"><div class="p-bullet"></div><div class="p-text">主導官網 RWD 響應式改版，使用 Bootstrap 框架</div></div>
+                            <div class="p-item"><div class="p-bullet"></div><div class="p-text">規劃前台 Sitemap 與 Landing Page，整合 SEO 需求與動線</div></div>
+                            <div class="p-item"><div class="p-bullet"></div><div class="p-text">設計 POS 點餐軟體 UX，首創業界簡潔直覺的操作流程</div></div>
+                            <div class="p-tag-row"><span class="tag">#RWD</span><span class="tag">#UX規劃</span><span class="tag">#Sitemap</span></div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 4 CIS設計 -->
+                <article class="glass-card" style="padding:0; cursor:pointer;" onclick="togglePort(this)">
+                    <div class="p-thumb">
+                        <svg viewBox="0 0 280 90" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="280" height="90" fill="#FCF0F3"/>
+                            <circle cx="55" cy="45" r="28" fill="#fff" stroke="#F4C0D1" stroke-width="1.5"/>
+                            <rect x="40" y="36" width="30" height="5" rx="2" fill="#993556"/>
+                            <rect x="40" y="44" width="22" height="5" rx="2" fill="#D4537E"/>
+                            <rect x="40" y="52" width="16" height="5" rx="2" fill="#F0997B"/>
+                            <rect x="105" y="18" width="46" height="60" rx="3" fill="#fff" stroke="#F4C0D1" stroke-width="1"/>
+                            <rect x="108" y="22" width="40" height="18" rx="1" fill="#FCF0F3"/>
+                            <rect x="108" y="44" width="25" height="4" rx="1" fill="#D4537E" opacity="0.6"/>
+                            <rect x="108" y="51" width="35" height="3" fill="#e5e7eb"/>
+                            <rect x="108" y="57" width="30" height="3" fill="#e5e7eb"/>
+                            <rect x="157" y="22" width="46" height="60" rx="3" fill="#fff" stroke="#F4C0D1" stroke-width="1" transform="rotate(-5 180 52)"/>
+                            <rect x="205" y="20" width="46" height="60" rx="3" fill="#fff" stroke="#F4C0D1" stroke-width="1" transform="rotate(5 228 50)"/>
+                            <text x="55" y="84" text-anchor="middle" font-size="8" fill="#993556" font-family="var(--font-body)">Logo / CIS</text>
+                            <text x="175" y="84" text-anchor="middle" font-size="8" fill="#993556" font-family="var(--font-body)">型錄 · DM · 文宣</text>
+                        </svg>
+                    </div>
+                    <div class="p-head">
+                        <div class="p-head-left"><div class="p-dot" style="background:#993556"></div><div><div class="p-name">品牌識別與設計</div><div class="p-sub">CIS · 型錄 · 行銷文宣</div></div></div>
+                        <div class="chevron">▼</div>
+                    </div>
+                    <div class="p-body">
+                        <div class="p-gallery-row">
+                            <img class="p-gthumb" src="CIS.png" onclick="openGallery(event,3,0)" title="企業識別系統 CIS">
+                            <img class="p-gthumb" src="design2.png" onclick="openGallery(event,3,1)" title="型錄設計">
+                            <img class="p-gthumb" src="design3.png" onclick="openGallery(event,3,2)" title="促銷文宣">
+                            <img class="p-gthumb" src="design4.png" onclick="openGallery(event,3,3)" title="型錄設計2">
+                            <img class="p-gthumb" src="design5.png" onclick="openGallery(event,3,4)" title="型錄設計3">
+                            <img class="p-gthumb" src="design6.png" onclick="openGallery(event,3,5)" title="型錄設計4">
+                        </div>
+                        <div class="p-inner">
+                            <div class="p-item"><div class="p-bullet"></div><div class="p-text">設計企業識別系統（CIS），Logo 沿用至德國分公司</div></div>
+                            <div class="p-item"><div class="p-bullet"></div><div class="p-text">優化排版流程，導入 InDesign 與 Word 連結，完成速度提升 50%</div></div>
+                            <div class="p-item"><div class="p-bullet"></div><div class="p-text">重新規劃尺寸與印刷方式，印刷成本降低約 66%</div></div>
+                            <div class="p-tag-row"><span class="tag">#CIS建立</span><span class="tag">#InDesign</span><span class="tag">#設計管理</span></div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 5 B2B實績 -->
+                <article class="glass-card" style="padding:0; cursor:pointer;" onclick="togglePort(this)">
+                    <div class="p-thumb">
+                        <svg viewBox="0 0 280 90" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="280" height="90" fill="#EAF3DE"/>
+                            <polyline points="30,72 80,55 130,38 180,22 230,28" stroke="#639922" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="30" cy="72" r="4" fill="#639922"/>
+                            <circle cx="80" cy="55" r="4" fill="#639922"/>
+                            <circle cx="130" cy="38" r="4" fill="#639922"/>
+                            <circle cx="180" cy="22" r="5" fill="#3B6D11"/>
+                            <circle cx="230" cy="28" r="4" fill="#639922"/>
+                            <text x="30" y="83" text-anchor="middle" font-size="8" fill="#3B6D11" font-family="var(--font-body)">2020</text>
+                            <text x="80" y="83" text-anchor="middle" font-size="8" fill="#3B6D11" font-family="var(--font-body)">2021</text>
+                            <text x="130" y="83" text-anchor="middle" font-size="8" fill="#3B6D11" font-family="var(--font-body)">2022</text>
+                            <text x="180" y="83" text-anchor="middle" font-size="8" fill="#3B6D11" font-family="var(--font-body)">2023</text>
+                            <text x="230" y="83" text-anchor="middle" font-size="8" fill="#3B6D11" font-family="var(--font-body)">2024</text>
+                            <rect x="155" y="8" width="72" height="14" rx="3" fill="#3B6D11"/>
+                            <text x="191" y="18" text-anchor="middle" font-size="8" fill="#fff" font-family="var(--font-body)">詢價單 +80% YoY</text>
+                        </svg>
+                    </div>
+                    <div class="p-head">
+                        <div class="p-head-left"><div class="p-dot" style="background:#3B6D11"></div><div><div class="p-name">B2B 行銷實績</div><div class="p-sub">詢價成長 · 媒體曝光</div></div></div>
+                        <div class="chevron">▼</div>
+                    </div>
+                    <div class="p-body">
+                        <div class="p-gallery-row">
+                            <img class="p-gthumb" src="詢價單.png" onclick="openGallery(event,4,0)" title="詢價單年度數據">
+                            <img class="p-gthumb" src="廣編稿.png" onclick="openGallery(event,4,1)" title="EE Times 廣編稿版位">
+                            <img class="p-gthumb" src="影片.png" onclick="openGallery(event,4,2)" title="產品影片 Storyboard">
+                            <img class="p-gthumb" src="社群.png" onclick="openGallery(event,4,3)" title="社群媒體素材">
+                        </div>
+                        <div class="p-inner">
+                            <div class="p-item"><div class="p-bullet"></div><div class="p-text">國際詢價單從 2021 年 85 筆成長至 2022 年 153 筆，成長率 80%</div></div>
+                            <div class="p-item"><div class="p-bullet"></div><div class="p-text">精選 EE Times 等媒體刊登廣編稿，提升品牌搜尋能見度</div></div>
+                            <div class="p-item"><div class="p-bullet"></div><div class="p-text">管理 Mailchimp 電子報，分析開信率、點擊行為與互動</div></div>
+                            <div class="p-tag-row"><span class="tag">#B2B行銷</span><span class="tag">#數據追蹤</span><span class="tag">#電子報</span></div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 7 MiniBox -->
+                <article class="glass-card link-card" style="padding:0; cursor:pointer;" onclick="openMinibox(event)">
+                    <div class="p-thumb">
+                        <svg viewBox="0 0 280 90" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="280" height="90" fill="#E8F0F8"/>
+                            <rect x="20" y="22" width="70" height="50" rx="4" fill="#fff" stroke="#0992B8" stroke-width="1.5"/>
+                            <rect x="28" y="30" width="54" height="28" rx="2" fill="#0992B8" opacity="0.15"/>
+                            <circle cx="55" cy="44" r="9" fill="#0992B8" opacity="0.35"/>
+                            <circle cx="55" cy="44" r="5" fill="#0992B8" opacity="0.7"/>
+                            <rect x="24" y="62" width="10" height="6" rx="1" fill="#0992B8" opacity="0.5"/>
+                            <rect x="37" y="62" width="10" height="6" rx="1" fill="#0992B8" opacity="0.5"/>
+                            <rect x="50" y="62" width="10" height="6" rx="1" fill="#0992B8" opacity="0.5"/>
+                            <rect x="63" y="62" width="10" height="6" rx="1" fill="#0992B8" opacity="0.5"/>
+                            <rect x="108" y="16" width="68" height="14" rx="3" fill="#0992B8"/>
+                            <text x="142" y="26" text-anchor="middle" font-size="8" fill="#fff" font-family="var(--font-body)">MiniBox 132/133</text>
+                            <text x="155" y="42" font-size="8" fill="#0C447C" font-family="var(--font-body)">Intel 12th Gen i7</text>
+                            <text x="155" y="54" font-size="8" fill="#0C447C" font-family="var(--font-body)">Edge AI · 4x PoE · Fanless</text>
+                            <text x="155" y="66" font-size="8" fill="#0C447C" font-family="var(--font-body)">SEO Landing Page 製作</text>
+                            <rect x="200" y="72" width="60" height="13" rx="3" fill="#0992B8" opacity="0.15" stroke="#0992B8" stroke-width="0.8"/>
+                            <text x="230" y="82" text-anchor="middle" font-size="8" fill="#0992B8" font-family="var(--font-body)">▶ 點擊開啟作品</text>
+                        </svg>
+                    </div>
+                    <div class="p-head">
+                        <div class="p-head-left"><div class="p-dot" style="background:#0992B8"></div><div><div class="p-name">MiniBox 產品 Landing Page</div><div class="p-sub">SEO 頁 · 英文 · 工業 AI 推論機</div></div></div>
+                        <div class="chevron">▼</div>
+                    </div>
+                    <div class="p-body">
+                        <div class="p-inner">
+                            <div class="p-item"><div class="p-bullet"></div><div class="p-text">為美商 Arista IPC 的工業邊緣 AI 視覺系統撰寫英文 SEO 產品頁</div></div>
+                            <div class="p-item"><div class="p-bullet"></div><div class="p-text">涵蓋規格表、FAQ、CTA 按鈕、結構化資料，符合 Google 需求</div></div>
+                            <button class="p-open-btn" onclick="openMinibox(event)">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                                開啟完整作品頁
+                            </button>
+                            <div class="p-tag-row"><span class="tag">#SEO頁面</span><span class="tag">#英文內容</span><span class="tag">#產品行銷</span></div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 6 B2C -->
+                <article class="glass-card" style="padding:0; cursor:pointer;" onclick="togglePort(this)">
+                    <div class="p-thumb">
+                        <svg viewBox="0 0 280 90" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="280" height="90" fill="#EEEDFE"/>
+                            <rect x="95" y="52" width="90" height="26" rx="3" fill="#7F77DD" opacity="0.3"/>
+                            <rect x="115" y="38" width="50" height="16" rx="2" fill="#7F77DD" opacity="0.5"/>
+                            <circle cx="140" cy="32" r="7" fill="#534AB7" opacity="0.8"/>
+                            <line x1="140" y1="39" x2="140" y2="50" stroke="#534AB7" stroke-width="2"/>
+                            <line x1="132" y1="50" x2="148" y2="50" stroke="#534AB7" stroke-width="2"/>
+                            <circle cx="40" cy="68" r="6" fill="#AFA9EC"/>
+                            <circle cx="58" cy="62" r="6" fill="#AFA9EC"/>
+                            <circle cx="76" cy="68" r="6" fill="#AFA9EC"/>
+                            <circle cx="204" cy="68" r="6" fill="#AFA9EC"/>
+                            <circle cx="222" cy="62" r="6" fill="#AFA9EC"/>
+                            <circle cx="240" cy="68" r="6" fill="#AFA9EC"/>
+                            <rect x="100" y="14" width="80" height="14" rx="3" fill="#534AB7"/>
+                            <text x="140" y="24" text-anchor="middle" font-size="8" fill="#fff" font-family="var(--font-body)">BenQ × BMW 記者會</text>
+                        </svg>
+                    </div>
+                    <div class="p-head">
+                        <div class="p-head-left"><div class="p-dot" style="background:#534AB7"></div><div><div class="p-name">B2C 消費型行銷</div><div class="p-sub">記者會 · 通路 · 店頭</div></div></div>
+                        <div class="chevron">▼</div>
+                    </div>
+                    <div class="p-body">
+                        <div class="p-gallery-row">
+                            <img class="p-gthumb" src="記者會.png" onclick="openGallery(event,5,0)" title="BenQ × BMW 記者會新聞稿">
+                            <img class="p-gthumb" src="design3.png" onclick="openGallery(event,5,1)" title="BenQ 促銷文宣與 Driver">
+                        </div>
+                        <div class="p-inner">
+                            <div class="p-item"><div class="p-bullet"></div><div class="p-text">主辦 BenQ × BMW 設計中心聯名鍵鼠記者會，並對接媒體</div></div>
+                            <div class="p-item"><div class="p-bullet"></div><div class="p-text">定期拜訪通路商，觀察競品陳列與促銷方式，回報市場動態</div></div>
+                            <div class="p-item"><div class="p-bullet"></div><div class="p-text">串聯總部、通路商與維修工程師，協助省下年約 120 萬客服費用</div></div>
+                            <div class="p-tag-row"><span class="tag">#記者會</span><span class="tag">#新聞稿</span><span class="tag">#通路管理</span></div>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p class="copyright">© 2026 Pei Chen. Built with ❤️ and AI.</p>
+        <div style="max-width: 600px; margin: 2rem auto; font-size: 0.85rem; color: var(--text-muted); text-align: left; padding: 1.5rem; background: rgba(0,0,0,0.03); border-radius: 8px;">
+            <h4 style="margin-bottom: 0.5rem; color: var(--text-main);">隱私權政策 (GDPR)</h4>
+            <p>本網站為個人學習紀錄空間。我們承諾：
+                1. 不主動收集您的個人識別資料。
+                2. 若未來使用 Google Analytics 等分析工具，僅用於了解瀏覽趨勢。
+                3. 您隨時可以透過瀏覽器設定管理 Cookie。
+                4. 所有技術文章與腳本僅供學術與技術交流參考。
+            </p>
+        </div>
+        <div class="footer-links">
+            <a href="https://github.com/pei0208">GitHub</a>
+            <a href="javascript:void(0)" onclick="alert('本站不收集您的敏感資料。所有 Cookie 僅用於系統功能。')">Privacy Policy</a>
+        </div>
+    </footer>
+
+    <!-- Image Lightbox -->
+    <div class="img-lightbox" id="imgLightbox" onclick="closeLightboxIfBg(event)">
+        <button class="lb-close" onclick="closeLightbox()">✕</button>
+        <div class="lightbox-img-wrap">
+            <button class="lb-nav lb-prev" onclick="lbNav(-1)">‹</button>
+            <img id="lbImg" src="" alt="">
+            <button class="lb-nav lb-next" onclick="lbNav(1)">›</button>
+        </div>
+        <div class="lb-caption" id="lbCaption"></div>
+        <div class="lb-dots" id="lbDots"></div>
+    </div>
+
+    <!-- MiniBox Modal -->
+    <div class="modal-overlay" id="miniboxModal" onclick="closeMiniboxIfBg(event)">
+        <div class="modal-box">
+            <div class="modal-header">
+                <span class="modal-title">作品：MiniBox 132/133 產品 Landing Page</span>
+                <button class="modal-close" onclick="closeMinibox()">✕</button>
+            </div>
+            <iframe class="modal-iframe" id="miniboxFrame" src="" title="MiniBox Landing Page"></iframe>
+        </div>
+    </div>
+
+    <script>
+    // ── Gallery data ──
+    const galleries = [
+        // 0: 數位行銷
+        [{src:'詢價單.png',cap:'詢價單年度成長數據（2020–2026）'},{src:'數據分析.png',cap:'GA4 電子報測試期間行為分析'},{src:'數據分析2.png',cap:'GA4 發佈期間數據總覽'},{src:'數據分析3.png',cap:'GA4 發佈期間來源 CRM 城市分布'},{src:'廣編稿.png',cap:'EE Times 廣編稿版位上稿成果'},{src:'關鍵字.png',cap:'關鍵字競品排名研究表'},{src:'經費控管核銷.png',cap:'國貿局補助計畫經費控管核銷表'}],
+        // 1: 展覽
+        [{src:'exhibition.png',cap:'攤位 3D 設計圖（Computex 等展覽）'},{src:'exhibition2.png',cap:'攤位平面配置圖與牆面大圖尺寸'}],
+        // 2: 官網 UX (無圖)
+        [],
+        // 3: 品牌識別與設計
+        [{src:'CIS.png',cap:'Prox Systems 企業識別系統（CIS）'},{src:'design2.png',cap:'CTS 產品型錄設計'},{src:'design3.png',cap:'BenQ 促銷文宣與 Driver 設計'},{src:'design4.png',cap:'Protech 產品型錄封面（KF-7330）'},{src:'design5.png',cap:'Protech POS 產品型錄'},{src:'design6.png',cap:'Protech IPC 產品型錄'}],
+        // 4: B2B 行銷實績
+        [{src:'詢價單.png',cap:'詢價單年度成長數據（2020–2026）'},{src:'廣編稿.png',cap:'EE Times 廣編稿刊登截圖'},{src:'影片.png',cap:'CTS 產品影片 Storyboard'},{src:'社群.png',cap:'Mobile01 開箱文社群素材'}],
+        // 5: B2C
+        [{src:'記者會.png',cap:'BenQ × BMW 聯名記者會新聞稿'},{src:'design3.png',cap:'BenQ 產品促銷文宣與 Driver'}]
+    ];
+    let lbSet=[], lbIdx=0;
+    function openGallery(e, setIdx, imgIdx){
+        e.stopPropagation();
+        lbSet = galleries[setIdx];
+        if(!lbSet || lbSet.length===0) return;
+        lbIdx = imgIdx;
+        renderLb();
+        document.getElementById('imgLightbox').classList.add('active');
+        document.body.style.overflow='hidden';
+    }
+    function renderLb(){
+        const item = lbSet[lbIdx];
+        document.getElementById('lbImg').src = item.src;
+        document.getElementById('lbCaption').textContent = item.cap;
+        const dots = document.getElementById('lbDots');
+        dots.innerHTML = lbSet.map((_,i)=>`<button class="lb-dot${i===lbIdx?' active':''}" onclick="lbGoTo(${i})"></button>`).join('');
+    }
+    function lbNav(dir){
+        lbIdx = (lbIdx + dir + lbSet.length) % lbSet.length;
+        renderLb();
+    }
+    function lbGoTo(i){ lbIdx=i; renderLb(); }
+    function closeLightbox(){
+        document.getElementById('imgLightbox').classList.remove('active');
+        document.body.style.overflow='';
+    }
+    function closeLightboxIfBg(e){
+        if(e.target===document.getElementById('imgLightbox')) closeLightbox();
+    }
+    document.addEventListener('keydown',function(e){
+        if(document.getElementById('imgLightbox').classList.contains('active')){
+            if(e.key==='ArrowLeft') lbNav(-1);
+            else if(e.key==='ArrowRight') lbNav(1);
+            else if(e.key==='Escape') closeLightbox();
+        } else if(e.key==='Escape') closeMinibox();
+    });
+
+    function openMinibox(e){
+        if(e) e.stopPropagation();
+        document.getElementById('miniboxFrame').src='minibox-standalone.html';
+        document.getElementById('miniboxModal').classList.add('active');
+        document.body.style.overflow='hidden';
+        
+        // Ensure card is marked as open
+        const card = e.currentTarget;
+        if(card.classList.contains('glass-card') && !card.classList.contains('open')){
+            togglePort(card);
+        }
+    }
+    function closeMinibox(){
+        document.getElementById('miniboxModal').classList.remove('active');
+        document.getElementById('miniboxFrame').src='';
+        document.body.style.overflow='';
+    }
+    function closeMiniboxIfBg(e){
+        if(e.target===document.getElementById('miniboxModal')) closeMinibox();
+    }
+    
+    function togglePort(el){
+        const open = el.classList.contains('open');
+        document.querySelectorAll('.glass-card').forEach(c => c.classList.remove('open'));
+        if(!open) el.classList.add('open');
+    }
+    </script>
+</body>
+</html>
